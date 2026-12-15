@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone-Free Dock: Build and Setup Guide</title>
+<style>
+@font-face{font-family:Figtree;src:url("Figtree.ttf") format("truetype");font-weight:300 900}
+@page{size:Letter;margin:18mm 17mm 20mm}
+:root{--ink:#17181a;--mute:#66645f;--line:#dedad3;--soft:#f4f2ee;--acc:#2f6b57;--warn:#b5532c}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:var(--ink);font:10pt/1.45 Figtree,system-ui,sans-serif}
+h1{font-size:30pt;line-height:1.05;margin:0 0 6pt;font-weight:800;letter-spacing:-.01em}
+h2{font-size:19pt;line-height:1.1;margin:0 0 4pt;font-weight:800;break-after:avoid}
+h3{font-size:12.5pt;margin:14pt 0 4pt;break-after:avoid}
+p{margin:0 0 7pt}
+.lead{color:var(--mute);font-size:11.5pt;margin-bottom:12pt}
+section{margin-top:22pt;padding-top:14pt;border-top:2pt solid var(--ink)}
+section.pb{border-top:0;padding-top:0}
+section.pb{break-before:page;margin-top:0}
+.num{color:var(--acc);font-weight:800;margin-right:6pt}
+table{width:100%;border-collapse:collapse;margin:6pt 0 10pt;font-size:9.6pt;break-inside:auto}
+th{text-align:left;font-weight:700;border-bottom:1.5pt solid var(--ink);padding:5pt 6pt}
+td{border-bottom:.6pt solid var(--line);padding:5pt 6pt;vertical-align:top}
+tr{break-inside:avoid}
+td.r,th.r{text-align:right;white-space:nowrap}
+.box{display:inline-block;width:9pt;height:9pt;border:1pt solid var(--ink);border-radius:2pt;vertical-align:-1pt}
+code,.mono{font-family:"DejaVu Sans Mono",monospace;font-size:8.8pt;background:var(--soft);padding:0 2.5pt;border-radius:2pt}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.6pt;background:var(--soft);padding:7pt 9pt;border-radius:5pt;margin:4pt 0 9pt;white-space:pre-wrap;break-inside:avoid}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:4pt 0 8pt}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 7pt 26pt;break-inside:avoid}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:17pt;height:17pt;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:9pt;display:grid;place-items:center}
+ol.steps>li>b:first-child{display:block}
+ul{margin:2pt 0 8pt;padding-left:15pt}li{margin:2pt 0}
+.note,.warn,.tip{border-radius:6pt;padding:8pt 11pt;margin:6pt 0 10pt;break-inside:avoid}
+.note{background:var(--soft)}
+.tip{background:#e8f1ec}.tip b:first-child{color:var(--acc)}
+.warn{background:#f8e9e1}.warn b:first-child{color:var(--warn)}
+.check li{list-style:none;margin-left:-15pt;padding-left:16pt;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:2.5pt;width:8.5pt;height:8.5pt;border:1pt solid var(--ink);border-radius:2pt}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12pt;align-items:start}
+.fig{margin:6pt 0 10pt;break-inside:avoid}
+.fig img{width:100%;max-height:72mm;object-fit:cover;border-radius:8pt;display:block}
+.fig figcaption,.cap{font-size:8.8pt;color:var(--mute);margin-top:3pt}
+.cover{height:240mm;display:flex;flex-direction:column}
+.cover .hero{flex:1;display:grid;place-items:center;background:var(--soft);border-radius:14pt;overflow:hidden;margin:14pt 0}
+.cover .hero img{height:150mm}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8pt}
+.kpi{border-top:2pt solid var(--ink);padding-top:5pt}
+.kpi b{display:block;font-size:15pt;line-height:1.1}
+.kpi span{font-size:8.8pt;color:var(--mute)}
+.toc{columns:2;column-gap:18pt;padding:0;list-style:none;margin:6pt 0}
+.toc li{break-inside:avoid;padding:1.5pt 0;border-bottom:.6pt solid var(--line)}
+.total td{font-weight:800;border-bottom:1.5pt solid var(--ink)}
+.screen{font-family:"DejaVu Sans Mono",monospace;background:#0b0c0e;color:#d8f3ff;border-radius:5pt;padding:7pt 9pt;font-size:8.6pt;line-height:1.35;width:56mm}
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER -->
+<div class="cover">
+  <div style="color:var(--acc);font-weight:700;font-size:10pt">Build and setup guide · Version 1</div>
+  <h1 style="font-size:40pt;margin-top:4pt">Phone-Free Dock</h1>
+  <p class="lead" style="max-width:150mm">A wall dock for your iPhone 16 that charges it and counts how long it stays out of your hand. Every day starts at zero at midnight. Hit your goal to build a streak.</p>
+  <div class="hero"><img src="../../cad/out/renders/iso_no_phone.png" alt="Rendered Phone-Free Dock"></div>
+  <div class="kpis">
+    <div class="kpi"><b>84 × 143 × 25 mm</b><span>Prints standing up, no supports</span></div>
+    <div class="kpi"><b>About $53</b><span>Parts per dock</span></div>
+    <div class="kpi"><b>About 7 h + 1.5 h</b><span>Print time + build time</span></div>
+    <div class="kpi"><b>Version 2 ready</b><span>Docks in several rooms share one total</span></div>
+  </div>
+</div>
+
+<!-- ============================== CONTENTS + OVERVIEW -->
+<section class="pb">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li><span class="num">1</span>How it works</li>
+    <li><span class="num">2</span>Parts list and tools</li>
+    <li><span class="num">3</span>Measure before you print</li>
+    <li><span class="num">4</span>Print the parts</li>
+    <li><span class="num">5</span>Prepare and wire the electronics</li>
+    <li><span class="num">6</span>Install the software and flash the firmware</li>
+    <li><span class="num">7</span>Bench test</li>
+    <li><span class="num">8</span>Assemble the dock</li>
+    <li><span class="num">9</span>Mount it on the wall</li>
+    <li><span class="num">10</span>First-time setup</li>
+    <li><span class="num">11</span>Everyday use</li>
+    <li><span class="num">12</span>Adding more docks</li>
+    <li><span class="num">13</span>Troubleshooting</li>
+    <li><span class="num">14</span>Settings reference</li>
+  </ol>
+
+  <h2 style="margin-top:12pt"><span class="num">1</span>How it works</h2>
+  <p class="lead">The dock has four parts that work together. None of them needs an app or an account.</p>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>Part</th><th>What it does</th></tr>
+        <tr><td><b>Printed body</b></td><td>Holds the phone between two side rails. A front lip keeps it from tipping forward. The phone rests on a ledge.</td></tr>
+        <tr><td><b>Qi2 charging puck</b></td><td>Sits flush in the back plate and charges the phone. Its magnets also hold the phone in place and pull it down onto the switch.</td></tr>
+        <tr><td><b>Microswitch</b></td><td>Its lever sticks up through the ledge. The phone's weight presses it, which tells the dock "phone is here".</td></tr>
+        <tr><td><b>ESP32 + OLED</b></td><td>A small Wi-Fi computer counts the time, gets the clock from the internet and shows your progress on the screen.</td></tr>
+      </table>
+    </div>
+    <div class="fig"><img src="../../cad/out/renders/exploded.png" alt="Exploded view"><figcaption>The rear cover comes off from behind. Everything electronic is hidden inside the chin.</figcaption></div>
+  </div>
+  <h3>The rules of the game</h3>
+  <ul>
+    <li><b>Counting starts after 3 seconds.</b> A quick bump doesn't count. Once the phone has rested on the dock for 3 s, those 3 s are counted too.</li>
+    <li><b>Midnight reset.</b> At local midnight, today's total becomes "yesterday" and the counter goes back to 0:00:00.</li>
+    <li><b>Goal and streak.</b> The goal is 4 hours a day by default. Each day you reach it adds one to your streak. Missing a day resets the streak to 0.</li>
+    <li><b>Power cuts.</b> The total is saved every minute and each time you take the phone off. A power cut costs you at most a minute.</li>
+    <li><b>No internet.</b> The dock keeps counting. The time is added to the right day once the clock syncs.</li>
+  </ul>
+</section>
+
+<!-- ============================== PARTS -->
+<section class="pb">
+  <h2><span class="num">2</span>Parts list and tools</h2>
+  <p class="lead">These are the parts for one dock. Tick each one off as it arrives. The prices are typical US online prices.</p>
+  <table>
+    <tr><th></th><th>Qty</th><th>Part</th><th>What to look for</th><th class="r">Approx.</th></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>Qi2 magnetic charging puck, 15 W</b></td><td><b>Inland (Micro Center) 15W Magnetic Qi2 Charger</b>: 58.3 mm across, 7.0 mm thick. Alternatives: Sandberg Qi2 15W, Ventev Qi2 15W. It <b>must end in a USB-C plug</b> no bigger than 13 × 7.5 mm.</td><td class="r">$20</td></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>ESP32-C3 SuperMini</b></td><td>The tiny 22 × 18 mm board with a USB-C port. It usually ships with loose pin headers. A classic ESP32-DevKitC (USB-C) also works.</td><td class="r">$5</td></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>0.96" OLED display, SSD1306, I²C</b></td><td>128 × 64 pixels, <b>4 pins</b> labelled GND, VCC, SCL, SDA. White or blue. Avoid the 7-pin SPI version.</td><td class="r">$4</td></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>Lever microswitch</b></td><td>About 20 × 10 × 6.4 mm, the KW11-3Z or Omron SS-5GL size. <b>Straight lever, no roller</b>. It has 3 terminals: C, NO, NC.</td><td class="r">$1</td></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>USB-C wall charger, two ports</b></td><td>It needs <b>20 W or more (USB-PD) on the port the puck uses</b>, which Qi2 needs for full 15 W charging. The second port powers the ESP32.</td><td class="r">$12</td></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>USB-C cable for the ESP32</b></td><td>A USB-C to USB-C or USB-A to USB-C data cable, long enough to reach your outlet. You also use it to flash the firmware.</td><td class="r">$4</td></tr>
+    <tr><td><span class="box"></span></td><td>6</td><td><b>Jumper wires, female–female (Dupont)</b></td><td>10–15 cm long. 4 are for the OLED. 2 are for the switch, or use 26 AWG hookup wire for it.</td><td class="r">$2</td></tr>
+    <tr><td><span class="box"></span></td><td>2</td><td><b>M2 × 10 mm screws + nuts</b></td><td>These hold the switch to its rib.</td><td class="r">$1</td></tr>
+    <tr><td><span class="box"></span></td><td>2</td><td><b>#6 (3.5 mm) pan-head wall screws + anchors</b></td><td>Use the anchors that match your wall. Two large Command strips also work.</td><td class="r">$2</td></tr>
+    <tr><td><span class="box"></span></td><td>~60 g</td><td><b>Filament</b></td><td>PETG or matte PLA. Warm white, charcoal or sage look the most "product".</td><td class="r">$2</td></tr>
+    <tr class="total"><td></td><td></td><td colspan="2">Total per dock</td><td class="r">≈ $53</td></tr>
+  </table>
+  <h3>Optional</h3>
+  <ul>
+    <li>Double-sided foam tape (ESP32), a hot-glue gun (OLED and puck), thin VHB tape.</li>
+    <li>A 26 × 13 mm piece of 1 mm smoked acrylic behind the screen window for a glossy, phone-like look.</li>
+  </ul>
+  <h3>Tools</h3>
+  <div class="grid2">
+    <ul class="check">
+      <li>3D printer with <b>at least 145 mm of build height</b></li>
+      <li>Computer (Windows, Mac or Linux) with Arduino IDE 2</li>
+      <li>Soldering iron and solder, to put the pin headers on the ESP32 and the wires on the switch</li>
+      <li>Small Phillips screwdriver, flush cutters, craft knife</li>
+    </ul>
+    <ul class="check">
+      <li>Digital calipers or a ruler with millimetre marks</li>
+      <li>Drill and bit to match your wall anchors</li>
+      <li>Spirit level (a phone level app works) and a pencil</li>
+      <li>Painter's tape, for marking the screw holes</li>
+    </ul>
+  </div>
+  <div class="tip"><b>No soldering iron?</b> Buy an ESP32-C3 SuperMini with headers already soldered and a microswitch with quick-connect tabs. Then every connection can be a push-on Dupont jumper. For the shared ground, use a female Y-splitter jumper (one pin, two leads).</div>
+</section>
+
+<!-- ============================== MEASURE -->
+<section>
+  <h2><span class="num">3</span>Measure before you print</h2>
+  <p class="lead">The model is designed around the recommended puck and a typical thin case. Take these four measurements once your parts arrive. If they all match, print the ready-made files as they are.</p>
+  <table>
+    <tr><th>Check</th><th>How to measure</th><th>Designed for</th><th>Setting in <span class="mono">cad/dock.py</span></th></tr>
+    <tr><td><b>Puck size</b></td><td>Measure the diameter and thickness with calipers.</td><td>58.3 × 7.0 mm</td><td><span class="mono">PUCK_D</span>, <span class="mono">PUCK_T</span></td></tr>
+    <tr><td><b>Case thickness</b></td><td>Measure the phone in its case: width and thickness. Subtract the bare phone size, 71.6 × 7.8 mm, and halve the difference.</td><td>1.6 mm per side (74.8 × 11.0 mm with case)</td><td><span class="mono">CASE_EXTRA</span></td></tr>
+    <tr><td><b>MagSafe position</b></td><td>Snap the puck onto the back of the phone, without the case if you can. Measure from the phone's bottom edge to the centre of the puck.</td><td>75 mm</td><td><span class="mono">MAGSAFE_FROM_BOTTOM</span></td></tr>
+    <tr><td><b>Side buttons</b></td><td>Measure from the phone's bottom edge up to the lowest side button, on both sides. The Camera Control button is on the right.</td><td>The rails reach 34 mm. Every button must be above that.</td><td><span class="mono">RAIL_H</span></td></tr>
+  </table>
+  <h3>If something is different</h3>
+  <ol class="steps">
+    <li><b>Install the CAD tools once.</b> Install Python 3, then run: <pre>pip install cadquery trimesh</pre></li>
+    <li><b>Edit the numbers.</b> Open <span class="mono">cad/dock.py</span> in any text editor. Change only the values at the top of the file.</li>
+    <li><b>Rebuild.</b> Run the command below. It writes new files to <span class="mono">cad/out/</span> and prints the new overall size. Keep the height at or below your printer's limit (146 mm).<pre>cd cad
+python3 dock.py</pre></li>
+  </ol>
+  <div class="warn"><b>Why the puck sits 2 mm low on purpose.</b> If the puck sat higher than the phone's magnet ring, the magnets would lift the phone off the switch and it would stop counting. The default <span class="mono">MAGSAFE_BIAS = -2</span> makes the magnets pull the phone <i>down</i> onto the switch. Keep it negative.</div>
+</section>
+
+<!-- ============================== PRINT -->
+<section>
+  <h2><span class="num">4</span>Print the parts</h2>
+  <p class="lead">There are two printed parts. The body is already turned upright in the STL: put it on the bed as it loads.</p>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>Setting</th><th>Value</th></tr>
+        <tr><td>Files</td><td><span class="mono">dock_body.stl</span>, <span class="mono">dock_rear_cover.stl</span></td></tr>
+        <tr><td>Body orientation</td><td><b>Standing on its base</b>, back facing the rear of the printer. Footprint 84 × 25 mm, height 143 mm.</td></tr>
+        <tr><td>Cover orientation</td><td>Flat</td></tr>
+        <tr><td>Material</td><td>PETG (tougher, handles heat) or matte PLA</td></tr>
+        <tr><td>Layer height</td><td>0.2 mm, or 0.12–0.16 mm for smoother curves</td></tr>
+        <tr><td>Walls / infill</td><td>3 walls, 20 % gyroid infill</td></tr>
+        <tr><td>Supports</td><td><b>None</b></td></tr>
+        <tr><td>Adhesion</td><td><b>5 mm brim</b> on the body, because it is tall and narrow</td></tr>
+        <tr><td>Seam</td><td>"Aligned" or "Back", so it lands on the wall side</td></tr>
+        <tr><td>Bridging</td><td>On. The bay ceiling, screen window and cable slot are short bridges, 25 mm or less.</td></tr>
+        <tr><td>Time / filament</td><td>About 6–7 h, about 60 g</td></tr>
+      </table>
+    </div>
+    <div class="fig"><img src="../../cad/out/renders/side.png" alt="Side view"><figcaption>Side profile: the rails form a wedge, tall at the wall and low at the front.</figcaption></div>
+  </div>
+  <h3>After printing</h3>
+  <ol class="steps">
+    <li><b>Remove the brim.</b> Peel it off and clean the bottom edge with a craft knife.</li>
+    <li><b>Clear the small openings.</b> Check that these are free of strings and blobs:
+      <ul>
+        <li>the lever slot in the ledge (near the left rail)</li>
+        <li>the cable slot under the round pocket</li>
+        <li>the cable channel on the back</li>
+        <li>the keyholes</li>
+      </ul></li>
+    <li><b>Test-fit the puck.</b> It should press in snugly and sit flush. If it's too tight, sand the pocket wall lightly. If it's loose, a ring of VHB tape will hold it.</li>
+    <li><b>Test-fit the phone.</b> Lower the phone, in its case, between the rails. It should drop onto the ledge without forcing, and lift out freely.</li>
+    <li><b>Test-fit the rear cover.</b> Press it into the recess on the back. The small bumps on its edges should give a light snap. Don't leave it in yet.</li>
+  </ol>
+</section>
+
+<!-- ============================== ELECTRONICS -->
+<section>
+  <h2><span class="num">5</span>Prepare and wire the electronics</h2>
+  <p class="lead">There are only six connections. Build and test everything on the desk first. It goes into the dock in step 8.</p>
+  <h3>Prepare the parts</h3>
+  <ol class="steps">
+    <li><b>ESP32 headers.</b> Solder the pin headers to the SuperMini with the long pins pointing down (away from the components). You need at least <b>3V3, GND, GPIO 4, GPIO 5 and GPIO 6</b>. Right-angle headers are best, because they keep the board flat in the bay.</li>
+    <li><b>Switch wires.</b> Solder a 12 cm wire to the switch's <b>C</b> (common) terminal and one to its <b>NO</b> (normally open) terminal. Leave NC empty. Put a female Dupont end on the other end of each wire, or use jumpers cut in half.</li>
+    <li><b>OLED.</b> Most modules come with the 4-pin header already soldered. Check the pin order printed on the board, because GND/VCC are swapped on some versions.</li>
+  </ol>
+  <h3>Wiring diagram</h3>
+  <svg viewBox="0 0 640 270" width="100%" style="margin:4pt 0 6pt" font-family="Figtree" font-size="12">
+    <rect x="20" y="30" width="190" height="200" rx="10" fill="#f4f2ee" stroke="#17181a" stroke-width="1.5"/>
+    <text x="115" y="55" text-anchor="middle" font-weight="700">ESP32-C3 SuperMini</text>
+    <rect x="95" y="208" width="40" height="22" rx="4" fill="#17181a"/><text x="115" y="223" text-anchor="middle" fill="#fff" font-size="10">USB-C</text>
+    <g font-size="11.5" text-anchor="end">
+      <text x="200" y="88">3V3</text><text x="200" y="113">GND</text><text x="200" y="138">GPIO 5 (SDA)</text>
+      <text x="200" y="163">GPIO 6 (SCL)</text><text x="200" y="188">GPIO 4 (switch)</text>
+    </g>
+    <rect x="430" y="20" width="190" height="140" rx="10" fill="#f4f2ee" stroke="#17181a" stroke-width="1.5"/>
+    <rect x="470" y="35" width="110" height="52" rx="3" fill="#0b0c0e"/><text x="525" y="66" text-anchor="middle" fill="#d8f3ff" font-size="13" font-weight="700">02:41:17</text>
+    <text x="525" y="110" text-anchor="middle" font-weight="700">0.96" OLED (I²C)</text>
+    <g font-size="11" text-anchor="middle"><text x="460" y="150">VCC</text><text x="490" y="150">GND</text><text x="520" y="150">SDA</text><text x="550" y="150">SCL</text></g>
+    <g fill="none" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M214 84 H336 V172 H460 V160" stroke="#c8372d"/>
+      <path d="M214 109 H324 V180 H490 V160" stroke="#17181a"/>
+      <path d="M214 134 H312 V188 H520 V160" stroke="#2f6b57"/>
+      <path d="M214 159 H300 V196 H550 V160" stroke="#d9a400"/>
+      <path d="M214 184 H280 V236 H430" stroke="#3b6fd8"/>
+      <path d="M400 180 V252 H430" stroke="#17181a" stroke-dasharray="5 3"/>
+    </g>
+    <g fill="#17181a"><circle cx="210" cy="84" r="3.5"/><circle cx="210" cy="109" r="3.5"/><circle cx="210" cy="134" r="3.5"/><circle cx="210" cy="159" r="3.5"/><circle cx="210" cy="184" r="3.5"/>
+      <circle cx="460" cy="160" r="3.5"/><circle cx="490" cy="160" r="3.5"/><circle cx="520" cy="160" r="3.5"/><circle cx="550" cy="160" r="3.5"/><circle cx="400" cy="180" r="4.5"/></g>
+    <rect x="430" y="220" width="190" height="44" rx="10" fill="#f4f2ee" stroke="#17181a" stroke-width="1.5"/>
+    <text x="525" y="239" text-anchor="middle" font-weight="700">Microswitch</text>
+    <text x="440" y="240" font-size="11">NO</text><text x="440" y="256" font-size="11">C</text>
+    <text x="610" y="256" text-anchor="end" font-size="10.5" fill="#66645f">NC unused</text>
+    <text x="300" y="262" font-size="10.5" fill="#66645f">● = ground splice</text>
+  </svg>
+  <table>
+    <tr><th>From ESP32-C3 SuperMini</th><th>Classic ESP32 DevKit instead</th><th>To</th><th>Wire colour (suggested)</th></tr>
+    <tr><td><b>3V3</b></td><td>3V3</td><td>OLED <b>VCC</b></td><td>Red</td></tr>
+    <tr><td><b>GND</b></td><td>GND</td><td>OLED <b>GND</b></td><td>Black</td></tr>
+    <tr><td><b>GPIO 5</b></td><td>GPIO 21</td><td>OLED <b>SDA</b></td><td>Green</td></tr>
+    <tr><td><b>GPIO 6</b></td><td>GPIO 22</td><td>OLED <b>SCL</b></td><td>Yellow</td></tr>
+    <tr><td><b>GPIO 4</b></td><td>GPIO 27</td><td>Switch <b>NO</b></td><td>Blue</td></tr>
+    <tr><td><b>GND</b> (same pin, spliced)</td><td>Any other GND pin</td><td>Switch <b>C</b></td><td>Black</td></tr>
+  </table>
+  <div class="warn"><b>The SuperMini has only one GND pin.</b> The OLED and the switch both need ground, so join the switch's C wire to the OLED's GND wire. Either solder both wires to the GND pin, or strip and twist them together with a short third wire to the pin, solder the joint and cover it with heat-shrink tubing. A classic ESP32 DevKit has several GND pins, so no splice is needed there.</div>
+  <div class="note"><b>The charging puck is not wired to the ESP32.</b> It plugs straight into the wall charger. The ESP32 only watches the switch.</div>
+</section>
+
+<!-- ============================== FIRMWARE -->
+<section>
+  <h2><span class="num">6</span>Install the software and flash the firmware</h2>
+  <p class="lead">This is a one-time setup on your computer, about 15 minutes. The firmware is in the GitHub repository under <span class="mono">firmware/PhoneDock/</span>.</p>
+  <ol class="steps">
+    <li><b>Download the project.</b> Go to <span class="mono">github.com/dharner42/phone-free-dock</span>, then <i>Code</i>, then <i>Download ZIP</i>, and unzip it. Or clone it with git.</li>
+    <li><b>Install Arduino IDE 2</b> from <span class="mono">arduino.cc/en/software</span>.</li>
+    <li><b>Add ESP32 board support.</b>
+      <ul>
+        <li>Open <i>File → Preferences</i>. In <i>Additional boards manager URLs</i>, paste:
+          <pre>https://espressif.github.io/arduino-esp32/package_esp32_index.json</pre></li>
+        <li>Open <i>Tools → Board → Boards Manager</i>, search <b>esp32</b> and install <b>esp32 by Espressif Systems</b>, version 3.x.</li>
+      </ul></li>
+    <li><b>Install the libraries.</b> Open <i>Tools → Manage Libraries</i> and install these three. Accept any extra libraries they ask for, such as Adafruit BusIO.
+      <ul>
+        <li><b>Adafruit SSD1306</b></li>
+        <li><b>Adafruit GFX Library</b></li>
+        <li><b>WiFiManager</b> by tzapu</li>
+      </ul></li>
+    <li><b>Open the sketch.</b> Open <span class="mono">firmware/PhoneDock/PhoneDock.ino</span>. The other files open as tabs. The code is in <span class="mono">main.cpp</span>, and your settings are in <span class="mono">config.h</span>.</li>
+    <li><b>Personalise <span class="mono">config.h</span>.</b> Change these three lines. See section 14 for every setting.
+      <pre>#define DOCK_NAME      "Kitchen"                  // where this dock hangs
+#define TZ_INFO        "EST5EDT,M3.2.0,M11.1.0"   // your time zone (table below)
+#define DAILY_GOAL_SEC (4UL * 3600UL)             // 4 hours</pre>
+      <table>
+        <tr><th>Time zone</th><th>TZ_INFO</th><th>Time zone</th><th>TZ_INFO</th></tr>
+        <tr><td>US Eastern</td><td class="mono">EST5EDT,M3.2.0,M11.1.0</td><td>US Pacific</td><td class="mono">PST8PDT,M3.2.0,M11.1.0</td></tr>
+        <tr><td>US Central</td><td class="mono">CST6CDT,M3.2.0,M11.1.0</td><td>Arizona</td><td class="mono">MST7</td></tr>
+        <tr><td>US Mountain</td><td class="mono">MST7MDT,M3.2.0,M11.1.0</td><td>UK</td><td class="mono">GMT0BST,M3.5.0/1,M10.5.0</td></tr>
+      </table></li>
+    <li><b>Choose the board.</b> Plug in the ESP32 with the USB-C data cable.
+      <ul>
+        <li>For the SuperMini, choose <i>Tools → Board → esp32 → <b>ESP32C3 Dev Module</b></i>, then set <i>Tools → <b>USB CDC On Boot: Enabled</b></i>.</li>
+        <li>For a classic DevKit, choose <b>ESP32 Dev Module</b>.</li>
+        <li>Then pick the port under <i>Tools → Port</i>.</li>
+      </ul></li>
+    <li><b>Upload.</b> Click the → Upload button. The first compile takes a few minutes. It is finished when you see <i>"Hard resetting via RTS pin"</i>.</li>
+    <li><b>Watch it start.</b> Open <i>Tools → Serial Monitor</i> at <b>115200 baud</b>. You should see <span class="mono">Phone-Free Dock started</span>.</li>
+  </ol>
+  <div class="tip"><b>No port shows up, or the upload fails?</b> Hold the <b>BOOT</b> button on the SuperMini while you plug it in, then release it and upload again. Also try another cable: many USB-C cables only charge and can't carry data.</div>
+</section>
+
+<!-- ============================== BENCH TEST -->
+<section>
+  <h2><span class="num">7</span>Bench test</h2>
+  <p class="lead">Test everything on the desk while it's still easy to reach. Each check should take a few seconds.</p>
+  <div class="grid2">
+    <ul class="check">
+      <li><b>Splash screen.</b> At power-on the OLED shows "Phone-Free dock".</li>
+      <li><b>Wi-Fi setup prompt.</b> The bottom line then reads "WiFi: PhoneDock-Setup". Set up Wi-Fi now as in section 10, or leave it for later.</li>
+      <li><b>Press the switch lever.</b> The top-right corner shows "..." straight away.</li>
+      <li><b>After 3 seconds</b> it changes to "● DOCKED" and the timer starts counting.</li>
+      <li><b>Release the lever.</b> The status changes to "away" and the timer stops.</li>
+      <li><b>Serial Monitor</b> prints a line like <span class="mono">docked=1 counting=1 today=42s</span> on each change.</li>
+      <li><b>Power cycle.</b> Unplug it for 10 s and plug it back in. The time is back, give or take a minute.</li>
+      <li><b>Charger.</b> Plug the puck into the wall charger and hold the phone on it. You hear the charging chime and see the MagSafe animation.</li>
+    </ul>
+    <div>
+      <div class="screen">TODAY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;● DOCKED<br><span style="font-size:15pt;font-weight:700">&nbsp;02:41:17</span><br>[██████████░░░░░] 67%<br>Yday 3:58&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Streak 5</div>
+      <p class="cap">What the screen looks like once it's set up. The bar shows progress toward your daily goal.</p>
+      <div class="note" style="margin-top:10pt"><b>Optional midnight test.</b> Temporarily set <span class="mono">TZ_INFO</span> to a zone where midnight is a few minutes away and upload. At midnight the timer resets, today's total moves to "Yday", and the streak goes up if you reached the goal. Then put your real time zone back and upload again.</div>
+    </div>
+  </div>
+  <div class="warn"><b>Wrong or blank screen?</b> Check that SDA and SCL aren't swapped, and that VCC goes to <b>3V3</b>, not 5V. If the screen is still blank, the OLED may use address 0x3D: change <span class="mono">OLED_I2C_ADDR</span> in <span class="mono">config.h</span>.</div>
+</section>
+
+<!-- ============================== ASSEMBLY -->
+<section>
+  <h2><span class="num">8</span>Assemble the dock</h2>
+  <p class="lead">Work with the dock face-down on a towel. All the electronics go in through the open back of the chin.</p>
+  <div class="grid2">
+    <div class="fig"><img src="../../cad/out/renders/back.png" alt="Back view"><figcaption>The back: keyholes beside the puck, the cable channel in the middle, and the rear-cover recess at the bottom.</figcaption></div>
+    <div class="fig"><img src="../../cad/out/renders/front.png" alt="Front view"><figcaption>The front: flush puck, cable slot below it, rails, and screen window.</figcaption></div>
+  </div>
+  <ol class="steps">
+    <li><b>Route the puck cable.</b>
+      <ul>
+        <li>From the front, push the puck's USB-C plug through the rectangular slot just below the round pocket.</li>
+        <li>On the back, lay the cable into the channel that runs down the middle, so it reaches the electronics bay.</li>
+      </ul></li>
+    <li><b>Seat the puck.</b> Press it into the pocket, face out, with the cable leaving at the bottom. Add a few dots of hot glue or a ring of VHB tape on its back first if it feels loose.</li>
+    <li><b>Mount the switch.</b> Inside the bay, on the left, a vertical rib has two slotted holes.
+      <ul>
+        <li>Bolt the switch to the right side of the rib with 2 × M2 × 10 mm screws and nuts, with the lever pointing up through the slot in the ledge.</li>
+        <li>Slide it along the slots until the lever sticks up <b>about 2 mm above the ledge</b>.</li>
+        <li>Test it: the phone should click it every time you set it down, and a light tap with a finger should not.</li>
+      </ul></li>
+    <li><b>Fit the OLED.</b>
+      <ul>
+        <li>If you're using smoked acrylic, lay it against the inside of the window first.</li>
+        <li>Place the OLED, glass facing out, into the square recess behind the window.</li>
+        <li>Check from the front that the display area is centred, then put a dot of hot glue on each PCB corner.</li>
+      </ul></li>
+    <li><b>Place the ESP32.</b> Connect the six wires exactly as in section 5. Stick the ESP32 to the inside of the bay with foam tape, with its USB-C port facing the cable notch at the bottom.</li>
+    <li><b>Power.</b> Run the ESP32's USB-C cable out through the notch at the bottom back. Bring the puck's cable through the same notch. Plug both into the dual-port charger, with the puck on the <b>20 W+ port</b>.</li>
+    <li><b>Final check.</b> Before closing it up, drop the phone in. The screen should show "● DOCKED" after 3 s, and the phone should start charging.</li>
+    <li><b>Close it.</b> Tuck the spare cable into the bay and press the rear cover into its recess. Use the finger notch at its top edge if you need to take it off again. Once the dock is on the wall, the wall holds the cover in place.</li>
+  </ol>
+</section>
+
+<!-- ============================== WALL -->
+<section>
+  <h2><span class="num">9</span>Mount it on the wall</h2>
+  <p class="lead">Choose a spot where you'd naturally drop the phone when you walk in: near an outlet, out of direct sun, and away from shower steam.</p>
+  <ol class="steps">
+    <li><b>Pick the height.</b> A good height for the ledge is about <b>110–130 cm (43–51 in)</b> off the floor, roughly hand height when you walk past. The charger's cable has to reach the outlet from the bottom of the dock.</li>
+    <li><b>Mark the screws.</b>
+      <ul>
+        <li>Put a strip of painter's tape on the wall and draw a level line on it.</li>
+        <li>Mark two points on the line <b>72.5 mm (2 ⁷⁄₈ in) apart</b>, centred where the dock should hang.</li>
+        <li>The bottom of the dock will hang about <b>115 mm (4 ½ in) below this line</b>.</li>
+      </ul></li>
+    <li><b>Drill and anchor.</b> Drill for your anchors and tap them in. If you hit a stud, the screws can go straight into the wood.</li>
+    <li><b>Set the screws.</b> Drive both #6 pan-head screws in until the heads stand about <b>3 mm (⅛ in) proud</b> of the wall. Peel off the tape.</li>
+    <li><b>Hang it.</b> Line the round keyhole openings on the back up with the screw heads, push the dock flat against the wall, and slide it down until it locks. If it rattles, turn each screw a quarter-turn tighter. If it won't seat, back them out a little.</li>
+    <li><b>Tidy the cable.</b> The cables come out at the bottom against the wall. Run them straight down to the outlet, using a paintable cord cover or adhesive clips if you like.</li>
+  </ol>
+  <div class="tip"><b>No drilling allowed?</b> Use two large picture-hanging Command strips on the flat back, above the rear cover. Clean the wall with rubbing alcohol first and press firmly for 30 seconds. They can hold the dock and phone (about 250 g together).</div>
+</section>
+
+<!-- ============================== FIRST SETUP -->
+<section>
+  <h2><span class="num">10</span>First-time setup</h2>
+  <p class="lead">The dock needs your home Wi-Fi once, only to set its clock for the midnight reset (and to talk to other docks).</p>
+  <ol class="steps">
+    <li><b>Power it on.</b> The screen's bottom line reads <b>"WiFi: PhoneDock-Setup"</b>.</li>
+    <li><b>Join the setup network.</b> On your phone, open <i>Settings → Wi-Fi</i> and join the network <b>PhoneDock-Setup</b>. A setup page opens automatically. If it doesn't, open a browser and go to <span class="mono">192.168.4.1</span>.</li>
+    <li><b>Choose your network.</b> Tap <i>Configure WiFi</i>, choose your home network (it must be 2.4 GHz), enter the password and tap <i>Save</i>.</li>
+    <li><b>Wait for the clock.</b> The dock joins your Wi-Fi. The bottom line shows "Syncing clock…" for a few seconds, then "Yday 0:00 · Streak 0".</li>
+    <li><b>Done.</b> The Wi-Fi details are saved. After a power cut or a move, it reconnects on its own.</li>
+  </ol>
+  <div class="note"><b>Changing Wi-Fi later.</b> If the saved network disappears (new router, new password), the dock opens <b>PhoneDock-Setup</b> again on its own. Repeat steps 2–4. Meanwhile it keeps counting.</div>
+</section>
+
+<!-- ============================== DAILY USE -->
+<section>
+  <h2><span class="num">11</span>Everyday use</h2>
+  <p class="lead">Drop the phone in when you're home and leave it there. The more time it spends in the dock, the better your day scores.</p>
+  <table>
+    <tr><th>Screen shows</th><th>Meaning</th></tr>
+    <tr><td><b>● DOCKED</b> (top right)</td><td>The phone is in this dock and time is counting.</td></tr>
+    <tr><td><b>...</b></td><td>The phone was just set down. Counting starts after 3 s.</td></tr>
+    <tr><td><b>away</b></td><td>The phone isn't in any dock. The timer is paused.</td></tr>
+    <tr><td><b>● Kitchen</b> (another dock's name)</td><td>Multi-dock only: the phone is in another dock, and that time still counts.</td></tr>
+    <tr><td>Big <b>HH:MM:SS</b></td><td>Today's phone-free time.</td></tr>
+    <tr><td>Bar and <b>%</b>, then <b>GOAL</b></td><td>Progress toward today's goal. Once reached, it shows GOAL.</td></tr>
+    <tr><td><b>Yday 3:58</b></td><td>Yesterday's total.</td></tr>
+    <tr><td><b>Streak 5</b></td><td>Days in a row you reached the goal. Today counts as soon as you reach it.</td></tr>
+    <tr><td><b>Syncing clock…</b> or <b>No WiFi – counting</b></td><td>The clock isn't set yet. Time is still recorded and added to today once the clock syncs.</td></tr>
+  </table>
+  <h3>Screen behaviour</h3>
+  <ul>
+    <li>The screen is bright for 30 s after you dock or undock, then dims to save the display.</li>
+    <li>From <b>23:00 to 07:00</b> it turns off completely, and wakes for 30 s whenever you dock or undock.</li>
+  </ul>
+  <h3>Ideas for playing the game</h3>
+  <ul>
+    <li>Start with a goal you'll reach easily, like 2 h. Raise it once you have a streak of 7 days.</li>
+    <li>Make "phone in the dock" the first thing you do when you get home, and dock it overnight. Sleep time counts.</li>
+    <li>Put a dock where you usually scroll (bedroom, couch). See the next section.</li>
+  </ul>
+</section>
+
+<!-- ============================== MULTI-DOCK -->
+<section>
+  <h2><span class="num">12</span>Adding more docks</h2>
+  <p class="lead">Each extra dock is an identical build. Docks on the same Wi-Fi find each other on their own and share one daily total, so you get credit wherever you leave the phone.</p>
+  <ol class="steps">
+    <li><b>Build another dock</b> by repeating sections 2–9.</li>
+    <li><b>Give it its own name.</b> Before uploading, set <span class="mono">DOCK_NAME</span> in <span class="mono">config.h</span> to the room, e.g. <span class="mono">"Bedroom"</span>, using up to 15 characters. Leave <span class="mono">MULTI_DOCK</span> at <span class="mono">1</span>.</li>
+    <li><b>Use the same goal and time zone</b> on every dock.</li>
+    <li><b>Connect it</b> to the same home Wi-Fi network (section 10).</li>
+  </ol>
+  <h3>How the shared total works</h3>
+  <ul>
+    <li>Every dock announces its status on your network every 5 seconds, and immediately when you dock or undock.</li>
+    <li>Only the dock holding the phone adds time. All the others copy the highest total they hear, so every screen shows the same number.</li>
+    <li>You can't double-count. The total is the time the phone spent in <i>any</i> dock.</li>
+    <li>Docks without the phone show where it is, for example "● Bedroom".</li>
+    <li>There is no hub or server. A dock that restarts catches up from the others within seconds.</li>
+  </ul>
+  <div class="note"><b>Network note.</b> The docks talk on UDP port 4210 inside your home network. They must be on the same network, not a guest network, and some mesh routers' "client isolation" setting must be off. Nothing goes to the internet except the time lookup.</div>
+</section>
+
+<!-- ============================== TROUBLESHOOTING -->
+<section>
+  <h2><span class="num">13</span>Troubleshooting</h2>
+  <table>
+    <tr><th style="width:32%">Problem</th><th>Fix</th></tr>
+    <tr><td><b>Timer doesn't start when the phone is in</b></td><td>The lever is too low. Loosen the switch screws and slide it up until the lever sticks up about 2 mm. Check the wiring: switch <b>C</b> to GND, <b>NO</b> to GPIO 4.</td></tr>
+    <tr><td><b>Counts when the phone isn't there</b></td><td>The wire is on <b>NC</b> instead of <b>NO</b>, or the lever is too high and rubs the ledge. Move the wire, or lower the switch slightly.</td></tr>
+    <tr><td><b>Timer starts and stops by itself</b></td><td>The magnets are lifting the phone off the switch. Lower the puck: make <span class="mono">MAGSAFE_BIAS</span> more negative and reprint. A thicker case can cause the same thing.</td></tr>
+    <tr><td><b>Phone doesn't charge</b></td><td>Use a 20 W+ USB-PD port for the puck. Check that the puck works on its own. Remove metal cards or PopSockets from the case.</td></tr>
+    <tr><td><b>Phone won't fit between the rails</b></td><td>Your case is thicker than 1.6 mm per side. Raise <span class="mono">CASE_EXTRA</span> or <span class="mono">SIDE_CLEAR</span> and reprint.</td></tr>
+    <tr><td><b>A rail presses a side button</b></td><td>Lower <span class="mono">RAIL_H</span> (default 34 mm) and reprint.</td></tr>
+    <tr><td><b>Screen is blank</b></td><td>Check VCC goes to 3V3 and GND to GND, and that SDA/SCL aren't swapped. Try <span class="mono">OLED_I2C_ADDR 0x3D</span>.</td></tr>
+    <tr><td><b>Wrong time, or it resets at the wrong hour</b></td><td>Set <span class="mono">TZ_INFO</span> for your time zone (section 6) and upload again.</td></tr>
+    <tr><td><b>"No WiFi – counting" all the time</b></td><td>The network must be 2.4 GHz. Move the router or dock closer, or set it up again through PhoneDock-Setup.</td></tr>
+    <tr><td><b>Docks don't show each other</b></td><td>They must be on the same network, not a guest network, with client isolation off. Check <span class="mono">MULTI_DOCK 1</span> on each dock.</td></tr>
+    <tr><td><b>Can't upload firmware</b></td><td>Use a data USB cable. Hold BOOT while plugging in. Select <i>ESP32C3 Dev Module</i> and the correct port.</td></tr>
+    <tr><td><b>Rear cover falls out before hanging</b></td><td>Add a small strip of tape across it. Once the dock is on the wall, the wall holds it in.</td></tr>
+  </table>
+</section>
+
+<!-- ============================== SETTINGS -->
+<section>
+  <h2><span class="num">14</span>Settings reference</h2>
+  <p class="lead">All firmware settings are in <span class="mono">firmware/PhoneDock/config.h</span>. Change a value, then upload again.</p>
+  <table>
+    <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+    <tr><td class="mono">DOCK_NAME</td><td>"Kitchen"</td><td>This dock's name. Other docks show it when the phone is here.</td></tr>
+    <tr><td class="mono">MULTI_DOCK</td><td>1</td><td>1 = share one total with other docks. 0 = standalone.</td></tr>
+    <tr><td class="mono">TZ_INFO</td><td>US Eastern</td><td>Your time zone. It decides when "midnight" is.</td></tr>
+    <tr><td class="mono">DAILY_GOAL_SEC</td><td>4 h</td><td>Daily goal for the progress bar and streak, e.g. <span class="mono">(2UL * 3600UL)</span> for 2 h.</td></tr>
+    <tr><td class="mono">MIN_DOCK_MS</td><td>3000</td><td>How long the phone must rest before counting starts (ms).</td></tr>
+    <tr><td class="mono">DIM_AFTER_MS</td><td>30000</td><td>How long the screen stays bright after a change (ms).</td></tr>
+    <tr><td class="mono">NIGHT_OFF_START / _END</td><td>23 / 7</td><td>Hours when the screen is off. Set both to 0 to keep it on.</td></tr>
+    <tr><td class="mono">OLED_I2C_ADDR</td><td>0x3C</td><td>Display address. Some screens use 0x3D.</td></tr>
+    <tr><td class="mono">PIN_SWITCH / PIN_SDA / PIN_SCL</td><td>4 / 5 / 6</td><td>Wiring pins for the C3 SuperMini. The classic ESP32 uses 27 / 21 / 22.</td></tr>
+  </table>
+  <h3>Model settings (<span class="mono">cad/dock.py</span>)</h3>
+  <table>
+    <tr><th>Setting</th><th>Default</th><th>What it changes</th></tr>
+    <tr><td class="mono">PUCK_D, PUCK_T</td><td>58.3, 7.0 mm</td><td>Charging puck pocket</td></tr>
+    <tr><td class="mono">CASE_EXTRA</td><td>1.6 mm</td><td>Case wall thickness. Sizes the phone pocket.</td></tr>
+    <tr><td class="mono">MAGSAFE_FROM_BOTTOM, MAGSAFE_BIAS</td><td>75, −2 mm</td><td>Puck height on the plate</td></tr>
+    <tr><td class="mono">RAIL_H, RAIL_SLOPE</td><td>34, 18 mm</td><td>Side rail height at the wall, and how much it drops toward the front</td></tr>
+    <tr><td class="mono">LIP_H</td><td>12 mm</td><td>Front lip height above the ledge</td></tr>
+    <tr><td class="mono">SIDE_CLEAR, FRONT_CLEAR</td><td>1.25, 1.5 mm</td><td>Clearance around the phone</td></tr>
+  </table>
+  <div class="note" style="margin-top:14pt">Project files, updates and the interactive 3D preview are in the repository: <span class="mono">github.com/dharner42/phone-free-dock</span>. Each copy of this guide matches the design version printed on its cover.</div>
+</section>
+
+</body>
+</html>

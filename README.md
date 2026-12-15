@@ -19,6 +19,8 @@ cad/out/*.step           editable solids for Fusion 360 / Onshape / FreeCAD
 cad/out/renders/*.png    preview images
 firmware/PhoneDock/      Arduino sketch folder (also used by PlatformIO)
 firmware/test/           native unit tests for the timer logic
+docs/Phone-Free-Dock-Build-Guide.pdf   step-by-step build and setup guide (start here)
+docs/guide/              source of the guide (HTML)
 docs/parts-list.md       what to buy (about $50 per dock)
 docs/wiring.md           six wires, with a pin table
 docs/assembly.md         printing, assembly and bench test

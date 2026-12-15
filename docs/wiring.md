@@ -29,4 +29,6 @@ Only six wires go to the ESP32: four for the OLED and two for the switch. The pu
 
 The switch uses the ESP32's internal pull-up. With the phone docked, the lever is pressed, NO closes to COM and the pin reads LOW. You can change the pins in `firmware/PhoneDock/config.h`.
 
+> **One GND pin:** the ESP32-C3 SuperMini has a single GND pin, so splice the switch's C wire to the OLED's GND wire (solder both to the pin, or twist, solder and heat-shrink them), or use a female Y-splitter jumper.
+
 > The microswitch terminals are usually labelled **C** (common), **NO** (normally open) and **NC** (normally closed). Use **C** and **NO**.
