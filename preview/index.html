@@ -4,87 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phone-Free Dock 3D preview</title>
-<meta name="claude:search" content="Interactive 3D preview of a compact 3D-printable iPhone 16 wall dock with side rails, a front lip, a built-in Qi2 magnetic wireless charger, a microswitch and a small OLED timer screen. Rotate and zoom the model, hide the phone or the faceplate to look inside the electronics bay, and read the key dimensions and print settings. Like a CAD model viewer or STL viewer.">
+<meta name="claude:search" content="Interactive 3D preview of a compact, softly rounded wall dock for an iPhone 16, with a flush Qi2 magnetic charger, sloped side rails, a front lip, and a small OLED screen showing phone-free time. Rotate it, preview filament colours, explode it to see the hidden rear cover, and read the print size and specs. Like a product page or CAD model viewer.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#10131a,#eef1f6);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#252b35);--acc:#e6261f;--orange:#f08a2c}
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121315);--card:light-dark(#ffffff,#1b1d20);--ink:light-dark(#17181a,#eeece8);--mute:light-dark(#6b6a66,#9c9a95);--line:light-dark(#e3e0da,#2a2c30);--acc:#2f6b57}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-header{padding:20px 20px 8px;max-width:1240px;margin:auto}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800}
-header p{margin:0;color:var(--mute);max-width:70ch}
-main{max-width:1240px;margin:auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
-#stage{position:relative;height:min(70vh,640px);min-height:380px;border-radius:14px;overflow:hidden;background:light-dark(#f3f4f6,#151a22)}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+header{padding:28px 0 6px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+header p{margin:0;color:var(--mute);max-width:62ch;font-size:17px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;padding:18px 0 48px}
+@media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;height:min(72vh,680px);min-height:400px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,light-dark(#ffffff,#24272b),light-dark(#e7e4de,#111214))}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 #msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.bar .sp{flex:1}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-aside h2{font-size:18px;margin:0 0 8px}
-aside section{border-top:1px solid var(--line);padding:14px 0}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
-dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:end}
-.key{display:flex;align-items:center;gap:8px;margin:4px 0}
-.sw{width:14px;height:14px;border-radius:4px;flex:none}
+.sw{width:44px;padding:0;display:grid;place-items:center}
+.sw i{width:22px;height:22px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 small{color:var(--mute);font-size:13px}
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h2{font-size:17px;margin:0 0 10px}
+.big{font-size:34px;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.big span{font-size:15px;font-weight:600;color:var(--acc);display:block;margin-top:4px;letter-spacing:0}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0}
+dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:end}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-  <h1>Phone-Free Dock, compact version 1</h1>
-  <p>A compact 96 × 143 mm wall dock for an iPhone 16 in a case, sized for a 146 mm print bed. The phone slides down between two side rails onto a ledge that presses a microswitch, and a front lip keeps it from tipping out. A flush Qi2 puck charges it, and the chin holds an ESP32 and an OLED that shows today's phone-free time.</p>
+  <h1>Phone-Free Dock</h1>
+  <p>One seamless, softly rounded piece. The phone drops in between sloped rails, a magnetic Qi2 puck charges it, and a small screen counts your phone-free time. All the screws and wires are hidden behind it.</p>
 </header>
 <main>
   <div>
     <div id="stage"><div id="msg">Loading model…</div></div>
     <div class="bar">
       <button id="bPhone" aria-pressed="true">Phone</button>
-      <button id="bFace" aria-pressed="true">Faceplate</button>
       <button id="bExplode" aria-pressed="false">Explode</button>
-      <button id="bFront">Front view</button>
-      <button id="bIso">3/4 view</button>
+      <button data-v="iso">3/4</button>
+      <button data-v="front">Front</button>
+      <button data-v="side">Side</button>
+      <button data-v="back">Back</button>
+      <span class="sp"></span>
+      <span id="sws"></span>
     </div>
-    <small>Drag to rotate, scroll or pinch to zoom, right-drag to pan.</small>
+    <small>Drag to rotate, scroll or pinch to zoom, right-drag to pan. The dots preview filament colours.</small>
   </div>
   <aside>
-    <section style="border-top:0;padding-top:0">
-      <h2>Parts</h2>
-      <div class="key"><span class="sw" style="background:#f08a2c"></span>Body: print back-down, no supports</div>
-      <div class="key"><span class="sw" style="background:#3c3f46"></span>Faceplate with OLED window: print face-down</div>
-      <div class="key"><span class="sw" style="background:#d9dbe0"></span>Qi2 15 W puck, 58.3 × 7 mm, flush pocket</div>
-      <div class="key"><span class="sw" style="background:#e6261f"></span>Lever microswitch under the ledge</div>
-    </section>
-    <section>
-      <h2>Key dimensions</h2>
+    <div class="card">
+      <h2>Print size</h2>
+      <div class="big">84 × 144 × 25 mm<span>Fits a 146 mm bed, prints flat on its back with no supports</span></div>
+    </div>
+    <div class="card">
+      <h2>Design</h2>
+      <ul>
+        <li>One body with no front seam or screws, 3 mm rounded front edges and 10 mm corners</li>
+        <li>Side rails form a wedge, 34 mm tall at the wall and 16 mm at the front, above a 12 mm front lip with a thumb scoop</li>
+        <li>Small inward returns on the rails keep the phone from tipping forward</li>
+        <li>The Qi2 puck sits flush, and its cable runs through the plate and down a hidden channel on the back</li>
+        <li>The electronics go behind a recessed rear cover, held in place by the wall</li>
+        <li>The OLED sits behind a chamfered window in the chin's front face</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Specs</h2>
       <dl>
-        <dt>Overall</dt><dd>96 × 143 × 27 mm</dd>
-        <dt>Body print size</dt><dd>96 × 143 × 24 mm</dd>
-        <dt>Phone gap (wall to lip)</dt><dd>14 mm</dd>
-        <dt>Puck centre</dt><dd>110.6 mm up</dd>
-        <dt>Side rails</dt><dd>35 mm tall, 78 mm apart</dd>
-        <dt>Front lip</dt><dd>12 mm above the ledge</dd>
-        <dt>Electronics bay</dt><dd>91 × 31 × 21.5 mm</dd>
-        <dt>OLED window</dt><dd>25 × 13 mm</dd>
-        <dt>Mounting</dt><dd>2 keyholes beside the puck, 78 mm apart</dd>
+        <dt>Phone</dt><dd>iPhone 16 in a case up to 1.6 mm</dd>
+        <dt>Charger</dt><dd>Qi2 15 W puck, 58.3 × 7 mm</dd>
+        <dt>Screen</dt><dd>0.96″ OLED, 25 × 13 mm window</dd>
+        <dt>Mounting</dt><dd>2 hidden keyholes, 72.5 mm apart</dd>
+        <dt>Material</dt><dd>PETG or matte PLA, 0.2 mm layers</dd>
+        <dt>Filament</dt><dd>≈ 60 g at 20 % infill</dd>
       </dl>
-    </section>
-    <section>
-      <h2>Print settings</h2>
-      <dl>
-        <dt>Material</dt><dd>PETG or PLA</dd>
-        <dt>Layer</dt><dd>0.2 mm</dd>
-        <dt>Walls / infill</dt><dd>3 walls, 20 %</dd>
-        <dt>Filament</dt><dd>≈ 150 g at 100 %, ≈ 70 g at 20 %</dd>
-      </dl>
-    </section>
-    <section>
-      <small>Every size is a parameter in <code>dock.scad</code>. If your puck or case differs, change the numbers at the top and export the STL again.</small>
-    </section>
+    </div>
   </aside>
 </main>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -94,43 +98,79 @@ small{color:var(--mute);font-size:13px}
 const stage = document.getElementById('stage'), msg = document.getElementById('msg');
 const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true;
 stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-const cam = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+const cam = new THREE.PerspectiveCamera(30, 1, 1, 5000);
 const ctl = new THREE.OrbitControls(cam, renderer.domElement);
 ctl.enableDamping = true;
-scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.75));
-const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(150, 250, 300); scene.add(sun);
-const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-200, -50, 150); scene.add(fill);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6f6a60, 0.45));
+const key = new THREE.DirectionalLight(0xffffff, 0.62);
+key.position.set(160, 260, 320); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, {left: -160, right: 160, top: 160, bottom: -160, near: 10, far: 900});
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 0.22); rim.position.set(-260, 80, 120); scene.add(rim);
 
-// model coordinates: X right, Y up the wall, Z out of the wall
-const root = new THREE.Group(); root.position.set(0, -92, 0); scene.add(root);
-const wall = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000),
-  new THREE.MeshStandardMaterial({color: 0xe9e4dc, roughness: 1}));
-wall.position.set(0, 92, -0.3); root.add(wall);
+// model: X right, Y up the wall, Z out of the wall
+const root = new THREE.Group(); root.position.set(0, -80, 0); scene.add(root);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShadowMaterial({opacity: 0.18}));
+wall.position.z = -0.2; wall.receiveShadow = true; root.add(wall);
 
 const parts = [
-  {f: 'body', c: 0xf08a2c},
-  {f: 'faceplate_inplace', c: 0x3c3f46, ex: [0, 0, 30]},
-  {f: 'puck', c: 0xd9dbe0, ex: [0, 0, 20]},
-  {f: 'switch', c: 0xe6261f, ex: [0, -20, 0]},
-  {f: 'phone', c: 0x1c1f26, o: 0.45, ex: [0, 0, 60]},
+  {f: 'body', c: 0xe4e0d8, r: 0.75, body: true},
+  {f: 'cover', c: 0xd2cdc3, r: 0.75, ex: [0, 0, -40], body: true},
+  {f: 'puck', c: 0x26282c, r: 0.4},
+  {f: 'switch', c: 0xc8372d, r: 0.5, ex: [0, -14, 0]},
+  {f: 'phone', c: 0x1b1d22, r: 0.25, o: 0.5, ex: [0, 0, 70]},
 ];
 const meshes = {};
 const loader = new THREE.STLLoader();
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
-parts.forEach(p => {
+for (const p of parts) {
   const g = loader.parse(b64(window.MODELS[p.f]));
   g.computeVertexNormals();
-  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: p.c, roughness: 0.55, metalness: 0.05,
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: p.c, roughness: p.r, metalness: 0,
     transparent: !!p.o, opacity: p.o || 1, depthWrite: !p.o}));
+  m.castShadow = !p.o; m.receiveShadow = true;
   m.userData = p; meshes[p.f] = m; root.add(m);
-});
+}
 msg.remove();
 
-function view(pos) { cam.position.set(...pos); ctl.target.set(0, 0, 10); ctl.update(); }
-const iso = [230, 120, 330], front = [0, 0, 480];
-view(iso);
+// The OLED behind the window, drawn as it looks in use (window centre y = 20, chin face inner z = 22.9).
+const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+const cx = cv.getContext('2d');
+cx.fillStyle = '#050607'; cx.fillRect(0, 0, 256, 128);
+cx.fillStyle = '#d8f3ff'; cx.font = '600 15px Figtree, sans-serif';
+cx.fillText('TODAY', 8, 22); cx.textAlign = 'right'; cx.fillText('\u25CF DOCKED', 248, 22);
+cx.textAlign = 'center'; cx.font = '800 44px Figtree, sans-serif'; cx.fillText('02:41:17', 128, 72);
+cx.strokeStyle = '#d8f3ff'; cx.lineWidth = 2; cx.strokeRect(10, 86, 190, 14); cx.fillRect(14, 90, 120, 6);
+cx.textAlign = 'left'; cx.font = '600 14px Figtree, sans-serif'; cx.fillText('67%', 208, 98);
+cx.fillText('Yday 3:58', 8, 122); cx.textAlign = 'right'; cx.fillText('Streak 5', 248, 122);
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(25, 12.5),
+  new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(cv)}));
+screen.position.set(0, 20, 22.8); root.add(screen);
+meshes.screen = screen;
+
+const views = {iso: [210, 130, 330], front: [0, 0, 470], side: [470, 30, 60], back: [-120, 60, -420]};
+function view(k) { cam.position.set(...views[k]); ctl.target.set(0, 0, 10); ctl.update(); }
+view('iso');
+document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.v === 'back') { wall.visible = false; } else { wall.visible = true; }
+  view(b.dataset.v);
+}));
+
+const colours = [['Warm white', 0xe4e0d8], ['Charcoal', 0x34363a], ['Sage', 0x9fae99], ['Terracotta', 0xc9774f]];
+const sws = document.getElementById('sws');
+sws.innerHTML = colours.map((c, i) => `<button class="sw" aria-pressed="${i === 0}" aria-label="${c[0]}" title="${c[0]}" data-i="${i}"><i style="background:#${c[1].toString(16).padStart(6, '0')}"></i></button>`).join('');
+sws.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  sws.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const c = colours[b.dataset.i][1];
+  meshes.body.material.color.setHex(c);
+  meshes.cover.material.color.setHex(c).multiplyScalar(0.92);
+});
 
 function size() {
   const w = stage.clientWidth, h = stage.clientHeight;
@@ -153,11 +193,8 @@ function toggle(id, fn) {
   const b = document.getElementById(id);
   b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); fn(on); });
 }
-toggle('bPhone', on => { if (meshes.phone) meshes.phone.visible = on; });
-toggle('bFace', on => { if (meshes.faceplate_inplace) meshes.faceplate_inplace.visible = on; });
+toggle('bPhone', on => { meshes.phone.visible = on; });
 toggle('bExplode', on => { target = on ? 1 : 0; });
-document.getElementById('bFront').addEventListener('click', () => view(front));
-document.getElementById('bIso').addEventListener('click', () => view(iso));
 }
 </script>
 </body>

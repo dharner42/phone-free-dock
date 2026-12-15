@@ -1,3 +1,4 @@
 firmware/.pio/
 firmware/test/t
 *.o
+__pycache__/

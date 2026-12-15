@@ -1,27 +1,42 @@
 # Phone-Free Dock
 
-A compact 3D-printed wall dock for an **iPhone 16** that turns time away from your phone into a game. The main part is 96 × 143 × 24 mm, so it prints on a 146 mm bed. Side rails and a front lip hold the phone in place.
-- Hang your phone on the dock. It charges on a magnetic Qi2 puck, and a small screen counts how long it stays there today.
-- The count resets at **local midnight**.
-- The dock remembers yesterday's total and keeps a **streak** of days that hit your goal, which is 4 h by default.
+A sleek 3D-printed wall dock for an **iPhone 16** that turns time away from your phone into a game.
+- **One seamless body** with soft, rounded edges and no screws on show. The phone drops in between wedge-shaped side rails, above a front lip with a thumb scoop.
+- **Charging:** a magnetic Qi2 puck sits flush in the back plate.
+- **Timer:** a small OLED behind a chamfered window counts how long the phone stays there today.
+- **Fits a 146 mm printer:** the body is 84 × 143 × 25 mm and prints **standing on its base** with no supports.
+- **Hidden parts:** the electronics sit behind a recessed rear cover that the wall holds in place, and the puck's cable runs down a channel on the back.
+- **Daily reset:** the count resets at **local midnight**. The dock remembers yesterday's total and keeps a **streak** of days that hit your goal (4 h by default).
 - **Version 2:** put a dock in every room. Docks on the same Wi-Fi share one daily total, so you get credit wherever you hang the phone.
 
+![Phone-Free Dock](cad/out/renders/iso_no_phone.png)
+
 ```
-cad/dock.scad            parametric OpenSCAD model (edit sizes at the top)
-cad/out/*.stl            ready-to-print STLs: dock_body.stl, dock_faceplate.stl
+cad/dock.py              parametric CadQuery model (edit sizes at the top, run it)
+cad/build_preview.py     regenerates preview/models.js for the 3D viewer
+cad/out/*.stl            ready-to-print: dock_body.stl (upright), dock_rear_cover.stl
+cad/out/*.step           editable solids for Fusion 360 / Onshape / FreeCAD
 cad/out/renders/*.png    preview images
 firmware/PhoneDock/      Arduino sketch folder (also used by PlatformIO)
 firmware/test/           native unit tests for the timer logic
 docs/parts-list.md       what to buy (about $50 per dock)
 docs/wiring.md           six wires, with a pin table
 docs/assembly.md         printing, assembly and bench test
-preview/index.html       interactive 3D viewer (open it through any local web server)
+preview/index.html       interactive 3D viewer (serve the folder with any local web server)
+```
+
+### Rebuilding the model
+```bash
+pip install cadquery trimesh
+```
+```bash
+cd cad && python3 dock.py && python3 build_preview.py
 ```
 
 ## How it works
 | Piece | Job |
 |---|---|
-| Side rails + front lip | The phone drops in from above and can't slide sideways or tip out |
+| Wedge side rails + front lip | The phone drops in from above and can't slide sideways or tip out |
 | Lever microswitch under the ledge | The phone's weight presses it, which means docked |
 | ESP32 (C3 SuperMini or DevKit) | Debounces the switch, counts time, gets the time over Wi-Fi (NTP), saves progress to flash |
 | 0.96" OLED | Shows today's HH:MM:SS, progress to your goal, yesterday's total and the streak |
