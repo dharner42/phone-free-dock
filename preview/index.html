@@ -62,7 +62,7 @@ ul{margin:0;padding-left:18px}li{margin:3px 0}
   <aside>
     <div class="card">
       <h2>Print size</h2>
-      <div class="big">84 × 144 × 25 mm<span>Fits a 146 mm bed, prints flat on its back with no supports</span></div>
+      <div class="big">87 × 145 × 27 mm<span>Fits a 146 mm bed, prints standing upright with no supports</span></div>
     </div>
     <div class="card">
       <h2>Design</h2>
@@ -78,10 +78,10 @@ ul{margin:0;padding-left:18px}li{margin:3px 0}
     <div class="card">
       <h2>Specs</h2>
       <dl>
-        <dt>Phone</dt><dd>iPhone 16 in a case up to 1.6 mm</dd>
-        <dt>Charger</dt><dd>Qi2 15 W puck, 58.3 × 7 mm</dd>
+        <dt>Phone</dt><dd>iPhone 16 in a MagSafe case up to 2.8 mm</dd>
+        <dt>Charger</dt><dd>ESR Qi2 Mini 15 W puck, 58.6 × 6.4 mm</dd>
         <dt>Screen</dt><dd>0.96″ OLED, 25 × 13 mm window</dd>
-        <dt>Mounting</dt><dd>2 hidden keyholes, 72.5 mm apart</dd>
+        <dt>Mounting</dt><dd>2 hidden keyholes, 74 mm apart</dd>
         <dt>Material</dt><dd>PETG or matte PLA, 0.2 mm layers</dd>
         <dt>Filament</dt><dd>≈ 60 g at 20 % infill</dd>
       </dl>
@@ -150,7 +150,7 @@ cx.textAlign = 'left'; cx.font = '600 14px Figtree, sans-serif'; cx.fillText('67
 cx.fillText('Yday 3:58', 8, 122); cx.textAlign = 'right'; cx.fillText('Streak 5', 248, 122);
 const screen = new THREE.Mesh(new THREE.PlaneGeometry(25, 12.5),
   new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(cv)}));
-screen.position.set(0, 20, 22.8); root.add(screen);
+screen.position.set(0, 20, 24.6); root.add(screen);
 meshes.screen = screen;
 
 const views = {iso: [210, 130, 330], front: [0, 0, 470], side: [470, 30, 60], back: [-120, 60, -420]};

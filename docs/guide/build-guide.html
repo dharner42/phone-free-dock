@@ -25,6 +25,7 @@ td{border-bottom:.6pt solid var(--line);padding:5pt 6pt;vertical-align:top}
 tr{break-inside:avoid}
 td.r,th.r{text-align:right;white-space:nowrap}
 .box{display:inline-block;width:9pt;height:9pt;border:1pt solid var(--ink);border-radius:2pt;vertical-align:-1pt}
+a.buy{display:block;margin-top:2pt;color:var(--acc);font-weight:700;font-size:8.6pt;text-decoration:none;word-break:break-all}
 code,.mono{font-family:"DejaVu Sans Mono",monospace;font-size:8.8pt;background:var(--soft);padding:0 2.5pt;border-radius:2pt}
 pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.6pt;background:var(--soft);padding:7pt 9pt;border-radius:5pt;margin:4pt 0 9pt;white-space:pre-wrap;break-inside:avoid}
 ol.steps{counter-reset:s;list-style:none;padding:0;margin:4pt 0 8pt}
@@ -64,7 +65,7 @@ ul{margin:2pt 0 8pt;padding-left:15pt}li{margin:2pt 0}
   <p class="lead" style="max-width:150mm">A wall dock for your iPhone 16 that charges it and counts how long it stays out of your hand. Every day starts at zero at midnight. Hit your goal to build a streak.</p>
   <div class="hero"><img src="../../cad/out/renders/iso_no_phone.png" alt="Rendered Phone-Free Dock"></div>
   <div class="kpis">
-    <div class="kpi"><b>84 × 143 × 25 mm</b><span>Prints standing up, no supports</span></div>
+    <div class="kpi"><b>87 × 145 × 27 mm</b><span>Prints standing up, no supports</span></div>
     <div class="kpi"><b>About $53</b><span>Parts per dock</span></div>
     <div class="kpi"><b>About 7 h + 1.5 h</b><span>Print time + build time</span></div>
     <div class="kpi"><b>Version 2 ready</b><span>Docks in several rooms share one total</span></div>
@@ -118,30 +119,30 @@ ul{margin:2pt 0 8pt;padding-left:15pt}li{margin:2pt 0}
 <!-- ============================== PARTS -->
 <section class="pb">
   <h2><span class="num">2</span>Parts list and tools</h2>
-  <p class="lead">These are the parts for one dock. Tick each one off as it arrives. The prices are typical US online prices.</p>
+  <p class="lead">These are the parts for one dock. Tick each off as it arrives. Links go to specific Amazon listings; commodity items link to a search, since any match works.</p>
   <table>
-    <tr><th></th><th>Qty</th><th>Part</th><th>What to look for</th><th class="r">Approx.</th></tr>
-    <tr><td><span class="box"></span></td><td>1</td><td><b>Qi2 magnetic charging puck, 15 W</b></td><td><b>Inland (Micro Center) 15W Magnetic Qi2 Charger</b>: 58.3 mm across, 7.0 mm thick. Alternatives: Sandberg Qi2 15W, Ventev Qi2 15W. It <b>must end in a USB-C plug</b> no bigger than 13 × 7.5 mm.</td><td class="r">$20</td></tr>
-    <tr><td><span class="box"></span></td><td>1</td><td><b>ESP32-C3 SuperMini</b></td><td>The tiny 22 × 18 mm board with a USB-C port. It usually ships with loose pin headers. A classic ESP32-DevKitC (USB-C) also works.</td><td class="r">$5</td></tr>
-    <tr><td><span class="box"></span></td><td>1</td><td><b>0.96" OLED display, SSD1306, I²C</b></td><td>128 × 64 pixels, <b>4 pins</b> labelled GND, VCC, SCL, SDA. White or blue. Avoid the 7-pin SPI version.</td><td class="r">$4</td></tr>
-    <tr><td><span class="box"></span></td><td>1</td><td><b>Lever microswitch</b></td><td>About 20 × 10 × 6.4 mm, the KW11-3Z or Omron SS-5GL size. <b>Straight lever, no roller</b>. It has 3 terminals: C, NO, NC.</td><td class="r">$1</td></tr>
-    <tr><td><span class="box"></span></td><td>1</td><td><b>USB-C wall charger, two ports</b></td><td>It needs <b>20 W or more (USB-PD) on the port the puck uses</b>, which Qi2 needs for full 15 W charging. The second port powers the ESP32.</td><td class="r">$12</td></tr>
-    <tr><td><span class="box"></span></td><td>1</td><td><b>USB-C cable for the ESP32</b></td><td>A USB-C to USB-C or USB-A to USB-C data cable, long enough to reach your outlet. You also use it to flash the firmware.</td><td class="r">$4</td></tr>
-    <tr><td><span class="box"></span></td><td>6</td><td><b>Jumper wires, female–female (Dupont)</b></td><td>10–15 cm long. 4 are for the OLED. 2 are for the switch, or use 26 AWG hookup wire for it.</td><td class="r">$2</td></tr>
-    <tr><td><span class="box"></span></td><td>2</td><td><b>M2 × 10 mm screws + nuts</b></td><td>These hold the switch to its rib.</td><td class="r">$1</td></tr>
-    <tr><td><span class="box"></span></td><td>2</td><td><b>#6 (3.5 mm) pan-head wall screws + anchors</b></td><td>Use the anchors that match your wall. Two large Command strips also work.</td><td class="r">$2</td></tr>
-    <tr><td><span class="box"></span></td><td>~60 g</td><td><b>Filament</b></td><td>PETG or matte PLA. Warm white, charcoal or sage look the most "product".</td><td class="r">$2</td></tr>
-    <tr class="total"><td></td><td></td><td colspan="2">Total per dock</td><td class="r">≈ $53</td></tr>
+    <tr><th></th><th>Qty</th><th>Part</th><th>What to buy (Amazon)</th><th class="r">Approx.</th></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>Qi2 magnetic charging puck, 15 W</b></td><td><b>ESR HaloLock Qi2 Mini Wireless Charger, 15 W</b>, black: 58.6 mm across, 6.4 mm thick, with a fixed reinforced cable ending in USB-C. The dock's pocket is sized for it.<a class="buy" href="https://www.amazon.com/dp/B0CXDBBCQY">amazon.com/dp/B0CXDBBCQY</a></td><td class="r">$18–25</td></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>ESP32-C3 SuperMini</b></td><td>FORIOT ESP32-C3 SuperMini, pack of 3 (the spares are for extra docks). The tiny 22 × 18 mm board with a USB-C port. It usually ships with loose pin headers.<a class="buy" href="https://www.amazon.com/dp/B0H5WJJ3ZJ">amazon.com/dp/B0H5WJJ3ZJ</a></td><td class="r">$4 each</td></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>0.96" OLED display, SSD1306, I²C</b></td><td>Haldzemo 0.96" OLED, pack of 2. 128 × 64 pixels, <b>4 pins</b> labelled GND, VCC, SCL, SDA. The top strip glows yellow and the rest blue. Avoid 7-pin SPI and SH1106 versions.<a class="buy" href="https://www.amazon.com/dp/B0DXVWCZMZ">amazon.com/dp/B0DXVWCZMZ</a></td><td class="r">$5 each</td></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>Lever microswitch</b></td><td>KW11-3Z, "3P With Handle", pack of 10. About 20 × 10 × 6.4 mm, <b>straight lever, no roller</b>, 3 terminals: C, NO, NC.<a class="buy" href="https://www.amazon.com/dp/B0B34FFL32">amazon.com/dp/B0B34FFL32</a></td><td class="r">$1 each</td></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>USB-C wall charger, two ports</b></td><td>35 W dual USB-C PD charger, pack of 2. Qi2 needs <b>20 W or more</b> on the puck's port. The second port powers the ESP32.<a class="buy" href="https://www.amazon.com/dp/B0BN36H14M">amazon.com/dp/B0BN36H14M</a></td><td class="r">$8 each</td></tr>
+    <tr><td><span class="box"></span></td><td>1</td><td><b>USB-C cable for the ESP32</b></td><td>A USB-C to USB-C <b>data</b> cable (not charge-only), long enough to reach your outlet. You also use it to flash the firmware.<a class="buy" href="https://www.amazon.com/s?k=short+USB+C+to+USB+C+data+cable+3ft">Amazon search: short USB C to USB C data cable 3ft</a></td><td class="r">$5</td></tr>
+    <tr><td><span class="box"></span></td><td>6</td><td><b>Jumper wires, female–female (Dupont)</b></td><td>10–15 cm long. 4 are for the OLED. 2 are for the switch, or use 26 AWG hookup wire for it.<a class="buy" href="https://www.amazon.com/s?k=dupont+jumper+wires+female+to+female+10cm">Amazon search: dupont jumper wires female to female 10cm</a></td><td class="r">$2</td></tr>
+    <tr><td><span class="box"></span></td><td>2</td><td><b>M2 × 10 mm screws + nuts</b></td><td>These hold the switch to its rib. An assortment kit covers them.<a class="buy" href="https://www.amazon.com/s?k=M2+screw+nut+assortment+kit+stainless">Amazon search: M2 screw nut assortment kit stainless</a></td><td class="r">$1</td></tr>
+    <tr><td><span class="box"></span></td><td>2</td><td><b>#6 (3.5 mm) pan-head wall screws + anchors</b></td><td>Use the anchors that match your wall. Two large Command strips also work.<a class="buy" href="https://www.amazon.com/s?k=%236+drywall+anchors+with+screws">Amazon search: #6 drywall anchors with screws</a></td><td class="r">$2</td></tr>
+    <tr><td><span class="box"></span></td><td style="white-space:nowrap">65 g</td><td><b>Filament</b></td><td>PETG or matte PLA, 1.75 mm. Warm white, charcoal or sage look the most "product".<a class="buy" href="https://www.amazon.com/s?k=PETG+filament+1.75mm+1kg">Amazon search: PETG filament 1.75mm 1kg</a></td><td class="r">$2</td></tr>
+    <tr class="total"><td></td><td></td><td colspan="2">Total per dock (packs cost about $95 up front and cover two to three docks)</td><td class="r">≈ $50</td></tr>
   </table>
   <h3>Optional</h3>
   <ul>
-    <li>Double-sided foam tape (ESP32), a hot-glue gun (OLED and puck), thin VHB tape.</li>
+    <li>Double-sided foam tape (ESP32), a hot-glue gun (OLED and puck), thin VHB tape.<a class="buy" href="https://www.amazon.com/s?k=VHB+double+sided+mounting+tape+thin">Amazon search: VHB double sided mounting tape thin</a></li>
     <li>A 26 × 13 mm piece of 1 mm smoked acrylic behind the screen window for a glossy, phone-like look.</li>
   </ul>
   <h3>Tools</h3>
   <div class="grid2">
     <ul class="check">
-      <li>3D printer with <b>at least 145 mm of build height</b></li>
+      <li>3D printer with <b>at least 146 mm of build height</b></li>
       <li>Computer (Windows, Mac or Linux) with Arduino IDE 2</li>
       <li>Soldering iron and solder, to put the pin headers on the ESP32 and the wires on the switch</li>
       <li>Small Phillips screwdriver, flush cutters, craft knife</li>
@@ -159,11 +160,11 @@ ul{margin:2pt 0 8pt;padding-left:15pt}li{margin:2pt 0}
 <!-- ============================== MEASURE -->
 <section>
   <h2><span class="num">3</span>Measure before you print</h2>
-  <p class="lead">The model is designed around the recommended puck and a typical thin case. Take these four measurements once your parts arrive. If they all match, print the ready-made files as they are.</p>
+  <p class="lead">The model is designed around the ESR Qi2 Mini puck and your 2.8 mm MagSafe case. Take these four measurements once your parts arrive. If they all match, print the ready-made files as they are.</p>
   <table>
     <tr><th>Check</th><th>How to measure</th><th>Designed for</th><th>Setting in <span class="mono">cad/dock.py</span></th></tr>
-    <tr><td><b>Puck size</b></td><td>Measure the diameter and thickness with calipers.</td><td>58.3 × 7.0 mm</td><td><span class="mono">PUCK_D</span>, <span class="mono">PUCK_T</span></td></tr>
-    <tr><td><b>Case thickness</b></td><td>Measure the phone in its case: width and thickness. Subtract the bare phone size, 71.6 × 7.8 mm, and halve the difference.</td><td>1.6 mm per side (74.8 × 11.0 mm with case)</td><td><span class="mono">CASE_EXTRA</span></td></tr>
+    <tr><td><b>Puck size</b></td><td>Measure the diameter and thickness with calipers.</td><td>58.6 × 6.4 mm</td><td><span class="mono">PUCK_D</span>, <span class="mono">PUCK_T</span></td></tr>
+    <tr><td><b>Case thickness</b></td><td>Measure the phone in its case: width and thickness. Subtract the bare phone size, 71.6 × 7.8 mm, and halve the difference.</td><td>2.8 mm per side (77.2 × 13.4 mm with case). If your case sides are thinner than the back, the phone will sit with a little side play. That is fine, or lower this value to tighten it.</td><td><span class="mono">CASE_EXTRA</span></td></tr>
     <tr><td><b>MagSafe position</b></td><td>Snap the puck onto the back of the phone, without the case if you can. Measure from the phone's bottom edge to the centre of the puck.</td><td>75 mm</td><td><span class="mono">MAGSAFE_FROM_BOTTOM</span></td></tr>
     <tr><td><b>Side buttons</b></td><td>Measure from the phone's bottom edge up to the lowest side button, on both sides. The Camera Control button is on the right.</td><td>The rails reach 34 mm. Every button must be above that.</td><td><span class="mono">RAIL_H</span></td></tr>
   </table>
@@ -174,6 +175,7 @@ ul{margin:2pt 0 8pt;padding-left:15pt}li{margin:2pt 0}
     <li><b>Rebuild.</b> Run the command below. It writes new files to <span class="mono">cad/out/</span> and prints the new overall size. Keep the height at or below your printer's limit (146 mm).<pre>cd cad
 python3 dock.py</pre></li>
   </ol>
+  <div class="tip"><b>Your case.</b> The dock is sized for a 2.8 mm MagSafe case. A MagSafe case has its own magnet ring, so the puck charges and holds the phone through it. The 1 mm camera bezel sits a few millimetres above the top of the back plate (and the plate's top edge is rounded off), so it doesn't touch the dock and the phone sits flat against the puck. If yours ever does catch, lower <span class="mono">MAGSAFE_BIAS</span> by 1 mm, or sand a small bevel on the plate's top front edge.</div>
   <div class="warn"><b>Why the puck sits 2 mm low on purpose.</b> If the puck sat higher than the phone's magnet ring, the magnets would lift the phone off the switch and it would stop counting. The default <span class="mono">MAGSAFE_BIAS = -2</span> makes the magnets pull the phone <i>down</i> onto the switch. Keep it negative.</div>
 </section>
 
@@ -186,7 +188,7 @@ python3 dock.py</pre></li>
       <table>
         <tr><th>Setting</th><th>Value</th></tr>
         <tr><td>Files</td><td><span class="mono">dock_body.stl</span>, <span class="mono">dock_rear_cover.stl</span></td></tr>
-        <tr><td>Body orientation</td><td><b>Standing on its base</b>, back facing the rear of the printer. Footprint 84 × 25 mm, height 143 mm.</td></tr>
+        <tr><td>Body orientation</td><td><b>Standing on its base</b>, back facing the rear of the printer. Footprint 87 × 27 mm, height 145 mm.</td></tr>
         <tr><td>Cover orientation</td><td>Flat</td></tr>
         <tr><td>Material</td><td>PETG (tougher, handles heat) or matte PLA</td></tr>
         <tr><td>Layer height</td><td>0.2 mm, or 0.12–0.16 mm for smoother curves</td></tr>
@@ -377,7 +379,7 @@ python3 dock.py</pre></li>
     <li><b>Mark the screws.</b>
       <ul>
         <li>Put a strip of painter's tape on the wall and draw a level line on it.</li>
-        <li>Mark two points on the line <b>72.5 mm (2 ⁷⁄₈ in) apart</b>, centred where the dock should hang.</li>
+        <li>Mark two points on the line <b>74 mm (2 ¹⁵⁄₁₆ in) apart</b>, centred where the dock should hang.</li>
         <li>The bottom of the dock will hang about <b>115 mm (4 ½ in) below this line</b>.</li>
       </ul></li>
     <li><b>Drill and anchor.</b> Drill for your anchors and tap them in. If you hit a stud, the screws can go straight into the wood.</li>
@@ -461,7 +463,7 @@ python3 dock.py</pre></li>
     <tr><td><b>Counts when the phone isn't there</b></td><td>The wire is on <b>NC</b> instead of <b>NO</b>, or the lever is too high and rubs the ledge. Move the wire, or lower the switch slightly.</td></tr>
     <tr><td><b>Timer starts and stops by itself</b></td><td>The magnets are lifting the phone off the switch. Lower the puck: make <span class="mono">MAGSAFE_BIAS</span> more negative and reprint. A thicker case can cause the same thing.</td></tr>
     <tr><td><b>Phone doesn't charge</b></td><td>Use a 20 W+ USB-PD port for the puck. Check that the puck works on its own. Remove metal cards or PopSockets from the case.</td></tr>
-    <tr><td><b>Phone won't fit between the rails</b></td><td>Your case is thicker than 1.6 mm per side. Raise <span class="mono">CASE_EXTRA</span> or <span class="mono">SIDE_CLEAR</span> and reprint.</td></tr>
+    <tr><td><b>Phone won't fit between the rails</b></td><td>Your case is thicker than 2.8 mm per side. Raise <span class="mono">CASE_EXTRA</span> or <span class="mono">SIDE_CLEAR</span> and reprint.</td></tr>
     <tr><td><b>A rail presses a side button</b></td><td>Lower <span class="mono">RAIL_H</span> (default 34 mm) and reprint.</td></tr>
     <tr><td><b>Screen is blank</b></td><td>Check VCC goes to 3V3 and GND to GND, and that SDA/SCL aren't swapped. Try <span class="mono">OLED_I2C_ADDR 0x3D</span>.</td></tr>
     <tr><td><b>Wrong time, or it resets at the wrong hour</b></td><td>Set <span class="mono">TZ_INFO</span> for your time zone (section 6) and upload again.</td></tr>
@@ -491,8 +493,8 @@ python3 dock.py</pre></li>
   <h3>Model settings (<span class="mono">cad/dock.py</span>)</h3>
   <table>
     <tr><th>Setting</th><th>Default</th><th>What it changes</th></tr>
-    <tr><td class="mono">PUCK_D, PUCK_T</td><td>58.3, 7.0 mm</td><td>Charging puck pocket</td></tr>
-    <tr><td class="mono">CASE_EXTRA</td><td>1.6 mm</td><td>Case wall thickness. Sizes the phone pocket.</td></tr>
+    <tr><td class="mono">PUCK_D, PUCK_T</td><td>58.6, 6.4 mm</td><td>Charging puck pocket (ESR Qi2 Mini). For the Anker MagGo Qi2 pad use 60.0, 12.0.</td></tr>
+    <tr><td class="mono">CASE_EXTRA</td><td>2.8 mm</td><td>Case wall thickness. Sizes the phone pocket.</td></tr>
     <tr><td class="mono">MAGSAFE_FROM_BOTTOM, MAGSAFE_BIAS</td><td>75, −2 mm</td><td>Puck height on the plate</td></tr>
     <tr><td class="mono">RAIL_H, RAIL_SLOPE</td><td>34, 18 mm</td><td>Side rail height at the wall, and how much it drops toward the front</td></tr>
     <tr><td class="mono">LIP_H</td><td>12 mm</td><td>Front lip height above the ledge</td></tr>

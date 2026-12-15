@@ -4,7 +4,7 @@ A sleek 3D-printed wall dock for an **iPhone 16** that turns time away from your
 - **One seamless body** with soft, rounded edges and no screws on show. The phone drops in between wedge-shaped side rails, above a front lip with a thumb scoop.
 - **Charging:** a magnetic Qi2 puck sits flush in the back plate.
 - **Timer:** a small OLED behind a chamfered window counts how long the phone stays there today.
-- **Fits a 146 mm printer:** the body is 84 × 143 × 25 mm and prints **standing on its base** with no supports.
+- **Fits a 146 mm printer:** the body is 87 × 145 × 27 mm and prints **standing on its base** with no supports.
 - **Hidden parts:** the electronics sit behind a recessed rear cover that the wall holds in place, and the puck's cable runs down a channel on the back.
 - **Daily reset:** the count resets at **local midnight**. The dock remembers yesterday's total and keeps a **streak** of days that hit your goal (4 h by default).
 - **Version 2:** put a dock in every room. Docks on the same Wi-Fi share one daily total, so you get credit wherever you hang the phone.
@@ -21,7 +21,7 @@ firmware/PhoneDock/      Arduino sketch folder (also used by PlatformIO)
 firmware/test/           native unit tests for the timer logic
 docs/Phone-Free-Dock-Build-Guide.pdf   step-by-step build and setup guide (start here)
 docs/guide/              source of the guide (HTML)
-docs/parts-list.md       what to buy (about $50 per dock)
+docs/parts-list.md       what to buy, with Amazon links (about $50 per dock)
 docs/wiring.md           six wires, with a pin table
 docs/assembly.md         printing, assembly and bench test
 preview/index.html       interactive 3D viewer (serve the folder with any local web server)

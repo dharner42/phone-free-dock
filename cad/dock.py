@@ -21,14 +21,15 @@ import cadquery as cq
 import trimesh
 
 # ---------------------------------------------------------------- charger puck
-PUCK_D = 58.3          # Inland / Micro Center Qi2 15 W
-PUCK_T = 7.0
+PUCK_D = 58.6          # ESR HaloLock Qi2 Mini 15 W (58.6 x 6.4 mm, fixed USB-C cable)
+PUCK_T = 6.4          # Anker MagGo Qi2 pad instead? use PUCK_D = 60.0, PUCK_T = 12.0
 PUCK_CLEAR = 0.3       # radial clearance (snug press fit)
-PLUG = (13.0, 7.5)     # puck cable plug that must pass to the back (USB-C)
+PLUG = (13.0, 7.5)     # slot the cable's USB-C end is threaded through to the back
 
 # ---------------------------------------------------------------------- phone
 PHONE_W, PHONE_H, PHONE_T = 71.6, 147.6, 7.8   # iPhone 16, bare
-CASE_EXTRA = 1.6                                 # case wall each side
+CASE_EXTRA = 2.8                                 # case wall each side (2.8 mm MagSafe case;
+                                                 #  measure the sides - if thinner, lower this)
 MAGSAFE_FROM_BOTTOM = 75.0  # MagSafe centre above the bare phone's bottom edge
 MAGSAFE_BIAS = -2.0         # puck slightly low: magnets pull the phone onto the switch
 SIDE_CLEAR = 1.25

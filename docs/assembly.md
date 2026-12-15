@@ -3,7 +3,7 @@
 ## 1. Print
 | File | Orientation | Supports | Notes |
 |---|---|---|---|
-| `cad/out/dock_body.stl` | **Standing on its base**, as exported (84 × 25 mm footprint, 143 mm tall) | None | Add a 5 mm brim, because the part is tall and narrow. 0.2 mm layers, 3 walls, 20 % infill, PETG or matte PLA. Turn on bridging: the bay ceiling, OLED window and cable slot are short bridges (25 mm or less). |
+| `cad/out/dock_body.stl` | **Standing on its base**, as exported (87 × 27 mm footprint, 145 mm tall) | None | Add a 5 mm brim, because the part is tall and narrow. 0.2 mm layers, 3 walls, 20 % infill, PETG or matte PLA. Turn on bridging: the bay ceiling, OLED window and cable slot are short bridges (25 mm or less). |
 | `cad/out/dock_rear_cover.stl` | Flat | None | |
 
 For the best look:
@@ -13,7 +13,7 @@ For the best look:
 
 Before printing, measure your puck, your phone in its case and your switch, and edit the parameters at the top of `cad/dock.py`:
 - `PUCK_D` and `PUCK_T`: puck diameter and thickness. The pocket is flush.
-- `CASE_EXTRA`: case thickness. The phone pocket is the case plus `SIDE_CLEAR` (1.25 mm per side) and `FRONT_CLEAR` (1.5 mm).
+- `CASE_EXTRA`: case thickness (default 2.8 mm, for a 2.8 mm MagSafe case). The phone pocket is the case plus `SIDE_CLEAR` (1.25 mm per side) and `FRONT_CLEAR` (1.5 mm).
 - `RAIL_H` and `RAIL_SLOPE`: the side rails are 34 mm tall at the wall and slope down to 16 mm at the front. They stay below the iPhone's side buttons and Camera Control, but check this on your phone.
 - `MAGSAFE_FROM_BOTTOM`: distance from the bottom edge of the bare phone to the centre of the MagSafe ring. **Check this on your phone.** Snap the puck onto the back of the phone and measure. The puck sits 2 mm low on purpose (`MAGSAFE_BIAS`), so the magnets pull the phone *down* onto the switch.
 - The back plate ends 3 mm above the puck. If you raise the puck, the print gets taller: keep it within your printer's height.
@@ -41,7 +41,7 @@ To dock the phone, lower it from above between the side rails until it sits on t
    - The ESP32 and the puck both connect to a dual-port USB-C charger (20 W or more on the puck's port).
 6. **Rear cover.** Flash the firmware (see README), test it, then press the rear cover into its recess. Small bumps hold it in place, and the wall keeps it there once the dock is hung.
 7. **Wall.**
-   - Hang the dock on 2 × #6 screws set **72.5 mm** apart, level. The keyholes are hidden beside the puck.
+   - Hang the dock on 2 × #6 screws set **74 mm** apart, level. The keyholes are hidden beside the puck.
    - Leave the screw heads about 3 mm proud of the wall.
    - Alternatively, use Command strips on the flat back, above the cover.
 
