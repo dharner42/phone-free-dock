@@ -34,17 +34,16 @@ magsafe_bias  = -2;         // puck slightly LOW so magnets pull phone onto swit
 W             = 96;         // overall width
 wall          = 2.5;        // general wall thickness
 plate_t       = puck_t + 3; // thick upper plate (puck pocket floor = 3 mm)
-chin_h        = 40;         // electronics bay height == ledge height
+chin_h        = 36;         // electronics bay height == ledge height
 chin_d        = 24;         // bay depth from wall (front opening at Z=chin_d)
-top_y         = 185;        // top of the back plate
 corner_r      = 8;
 
 // ---------------- Faceplate -------------------------------------------
 face_t        = 3;
-lip_h         = 9;          // how far the lip rises above the ledge
+lip_h         = 12;         // how far the front lip rises above the ledge
 thumb_w       = 36;         // thumb notch in the lip
 oled_window   = [25, 13];   // visible window for 0.96" SSD1306
-oled_win_cy   = 22;         // window centre height
+oled_win_cy   = 20;         // window centre height
 oled_pcb      = [28.2, 28.2]; // rebate on inner side to locate the PCB
 boss_pos      = [[-W/2+6, 6], [W/2-6, 6], [-W/2+6, chin_h-7], [W/2-6, chin_h-7]];
 screw_pilot   = 1.8;        // M2 self-tapping pilot hole
@@ -57,8 +56,13 @@ sw_hole_pitch = 9.5;
 sw_slot       = [9, 17];           // lever slot in the ledge (X, Z)
 sw_slot_z0    = 7;
 
+// ---------------- Side rails (keep the phone from sliding / falling) --
+rail_clear    = 1.5;        // side clearance between case and rail
+rail_t        = 3;          // rail wall thickness
+rail_h        = 35;         // rail height above the ledge (stays below the side buttons)
+rail_return   = 2.5;        // inward lip at the front of each rail
+
 // ---------------- Wall mounting ---------------------------------------
-keyhole_xy    = [[-30, 165], [30, 165]];
 keyhole_head  = 9.5;
 keyhole_shank = 4.6;
 
@@ -68,6 +72,9 @@ phone_y0 = chin_h + case_extra;                    // bottom of bare phone
 puck_cy  = phone_y0 + magsafe_from_bottom + magsafe_bias;
 puck_r   = (puck_d + 2*puck_clear) / 2;
 cable_x  = 21;                                     // groove x position
+rail_in  = (phone[0] + 2*case_extra) / 2 + rail_clear;  // inner face of right rail
+top_y    = puck_cy + puck_r + 3;   // plate ends just above the puck (~143 mm: fits a 146 mm bed)
+keyhole_xy = [[-39, puck_cy - 5], [39, puck_cy - 5]];   // keyholes beside the puck
 
 // =====================================================================
 module rounded_rect(size, r) {
@@ -104,6 +111,14 @@ module body() {
                 translate([-W/2 + wall, wall, wall - 0.01])
                     cube([W - 2*wall, chin_h - 2*wall, chin_d]);
             }
+            // side rails with a chamfered inward return at the front
+            for (sx = [-1, 1]) mirror([sx < 0 ? 1 : 0, 0, 0]) {
+                translate([rail_in, chin_h - wall, 0]) cube([rail_t, rail_h + wall, chin_d]);
+                hull() {
+                    translate([rail_in - 0.01, chin_h, chin_d - 2 - rail_return]) cube([0.01, rail_h, rail_return + 2]);
+                    translate([rail_in - rail_return, chin_h, chin_d - 2]) cube([rail_return, rail_h, 2]);
+                }
+            }
             // screw bosses for the faceplate
             for (p = boss_pos) translate([p[0], p[1], 0]) cylinder(d = 6.5, h = chin_d);
             // vertical rib that holds the microswitch
@@ -114,10 +129,6 @@ module body() {
         // ---- puck pocket (open to the front, flush) ----
         translate([0, puck_cy, plate_t - puck_t])
             cylinder(r = puck_r, h = puck_t + 1);
-        // finger notch to pry the puck out
-        translate([0, puck_cy + puck_r, plate_t - puck_t + 2])
-            scale([1, 0.5, 1]) cylinder(d = 16, h = puck_t);
-
         // ---- cable groove from pocket down into the bay ----
         translate([cable_x - cable_w/2, chin_h - wall - 1, plate_t - cable_w])
             cube([cable_w, puck_cy - chin_h + wall, cable_w + 1]);

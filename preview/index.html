@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phone-Free Dock 3D preview</title>
-<meta name="claude:search" content="Interactive 3D preview of a 3D-printable iPhone 16 wall dock with a built-in Qi2 magnetic wireless charger, a microswitch and a small OLED timer screen. Rotate and zoom the model, hide the phone or the faceplate to look inside the electronics bay, and read the key dimensions and print settings. Like a CAD model viewer or STL viewer.">
+<meta name="claude:search" content="Interactive 3D preview of a compact 3D-printable iPhone 16 wall dock with side rails, a front lip, a built-in Qi2 magnetic wireless charger, a microswitch and a small OLED timer screen. Rotate and zoom the model, hide the phone or the faceplate to look inside the electronics bay, and read the key dimensions and print settings. Like a CAD model viewer or STL viewer.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#10131a,#eef1f6);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#252b35);--acc:#e6261f;--orange:#f08a2c}
@@ -34,8 +34,8 @@ small{color:var(--mute);font-size:13px}
 </head>
 <body>
 <header>
-  <h1>Phone-Free Dock, version 1</h1>
-  <p>A 96 × 185 mm wall dock for an iPhone 16 in a case. The phone rests on a ledge that presses a microswitch. A flush Qi2 puck charges it, and the chin holds an ESP32 and an OLED that shows today's phone-free time.</p>
+  <h1>Phone-Free Dock, compact version 1</h1>
+  <p>A compact 96 × 143 mm wall dock for an iPhone 16 in a case, sized for a 146 mm print bed. The phone slides down between two side rails onto a ledge that presses a microswitch, and a front lip keeps it from tipping out. A flush Qi2 puck charges it, and the chin holds an ESP32 and an OLED that shows today's phone-free time.</p>
 </header>
 <main>
   <div>
@@ -60,12 +60,15 @@ small{color:var(--mute);font-size:13px}
     <section>
       <h2>Key dimensions</h2>
       <dl>
-        <dt>Overall</dt><dd>96 × 185 × 27 mm</dd>
+        <dt>Overall</dt><dd>96 × 143 × 27 mm</dd>
+        <dt>Body print size</dt><dd>96 × 143 × 24 mm</dd>
         <dt>Phone gap (wall to lip)</dt><dd>14 mm</dd>
-        <dt>Puck centre</dt><dd>114.6 mm up</dd>
-        <dt>Electronics bay</dt><dd>91 × 35 × 21.5 mm</dd>
+        <dt>Puck centre</dt><dd>110.6 mm up</dd>
+        <dt>Side rails</dt><dd>35 mm tall, 78 mm apart</dd>
+        <dt>Front lip</dt><dd>12 mm above the ledge</dd>
+        <dt>Electronics bay</dt><dd>91 × 31 × 21.5 mm</dd>
         <dt>OLED window</dt><dd>25 × 13 mm</dd>
-        <dt>Mounting</dt><dd>2 keyholes, 60 mm apart</dd>
+        <dt>Mounting</dt><dd>2 keyholes beside the puck, 78 mm apart</dd>
       </dl>
     </section>
     <section>
@@ -74,7 +77,7 @@ small{color:var(--mute);font-size:13px}
         <dt>Material</dt><dd>PETG or PLA</dd>
         <dt>Layer</dt><dd>0.2 mm</dd>
         <dt>Walls / infill</dt><dd>3 walls, 20 %</dd>
-        <dt>Filament</dt><dd>≈ 190 g at 100 %, ≈ 90 g at 20 %</dd>
+        <dt>Filament</dt><dd>≈ 150 g at 100 %, ≈ 70 g at 20 %</dd>
       </dl>
     </section>
     <section>

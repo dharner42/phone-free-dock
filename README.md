@@ -1,6 +1,6 @@
 # Phone-Free Dock
 
-A 3D-printed wall dock for an **iPhone 16** that turns time away from your phone into a game.
+A compact 3D-printed wall dock for an **iPhone 16** that turns time away from your phone into a game. The main part is 96 × 143 × 24 mm, so it prints on a 146 mm bed. Side rails and a front lip hold the phone in place.
 - Hang your phone on the dock. It charges on a magnetic Qi2 puck, and a small screen counts how long it stays there today.
 - The count resets at **local midnight**.
 - The dock remembers yesterday's total and keeps a **streak** of days that hit your goal, which is 4 h by default.
@@ -21,6 +21,7 @@ preview/index.html       interactive 3D viewer (open it through any local web se
 ## How it works
 | Piece | Job |
 |---|---|
+| Side rails + front lip | The phone drops in from above and can't slide sideways or tip out |
 | Lever microswitch under the ledge | The phone's weight presses it, which means docked |
 | ESP32 (C3 SuperMini or DevKit) | Debounces the switch, counts time, gets the time over Wi-Fi (NTP), saves progress to flash |
 | 0.96" OLED | Shows today's HH:MM:SS, progress to your goal, yesterday's total and the streak |
