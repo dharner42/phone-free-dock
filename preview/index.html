@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone-Free Dock 3D preview</title>
+<meta name="claude:search" content="Interactive 3D preview of a 3D-printable iPhone 16 wall dock with a built-in Qi2 magnetic wireless charger, a microswitch and a small OLED timer screen. Rotate and zoom the model, hide the phone or the faceplate to look inside the electronics bay, and read the key dimensions and print settings. Like a CAD model viewer or STL viewer.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#10131a,#eef1f6);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#252b35);--acc:#e6261f;--orange:#f08a2c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{padding:20px 20px 8px;max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;color:var(--mute);max-width:70ch}
+main{max-width:1240px;margin:auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;height:min(70vh,640px);min-height:380px;border-radius:14px;overflow:hidden;background:light-dark(#f3f4f6,#151a22)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+aside h2{font-size:18px;margin:0 0 8px}
+aside section{border-top:1px solid var(--line);padding:14px 0}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
+dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:end}
+.key{display:flex;align-items:center;gap:8px;margin:4px 0}
+.sw{width:14px;height:14px;border-radius:4px;flex:none}
+small{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phone-Free Dock, version 1</h1>
+  <p>A 96 × 185 mm wall dock for an iPhone 16 in a case. The phone rests on a ledge that presses a microswitch. A flush Qi2 puck charges it, and the chin holds an ESP32 and an OLED that shows today's phone-free time.</p>
+</header>
+<main>
+  <div>
+    <div id="stage"><div id="msg">Loading model…</div></div>
+    <div class="bar">
+      <button id="bPhone" aria-pressed="true">Phone</button>
+      <button id="bFace" aria-pressed="true">Faceplate</button>
+      <button id="bExplode" aria-pressed="false">Explode</button>
+      <button id="bFront">Front view</button>
+      <button id="bIso">3/4 view</button>
+    </div>
+    <small>Drag to rotate, scroll or pinch to zoom, right-drag to pan.</small>
+  </div>
+  <aside>
+    <section style="border-top:0;padding-top:0">
+      <h2>Parts</h2>
+      <div class="key"><span class="sw" style="background:#f08a2c"></span>Body: print back-down, no supports</div>
+      <div class="key"><span class="sw" style="background:#3c3f46"></span>Faceplate with OLED window: print face-down</div>
+      <div class="key"><span class="sw" style="background:#d9dbe0"></span>Qi2 15 W puck, 58.3 × 7 mm, flush pocket</div>
+      <div class="key"><span class="sw" style="background:#e6261f"></span>Lever microswitch under the ledge</div>
+    </section>
+    <section>
+      <h2>Key dimensions</h2>
+      <dl>
+        <dt>Overall</dt><dd>96 × 185 × 27 mm</dd>
+        <dt>Phone gap (wall to lip)</dt><dd>14 mm</dd>
+        <dt>Puck centre</dt><dd>114.6 mm up</dd>
+        <dt>Electronics bay</dt><dd>91 × 35 × 21.5 mm</dd>
+        <dt>OLED window</dt><dd>25 × 13 mm</dd>
+        <dt>Mounting</dt><dd>2 keyholes, 60 mm apart</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Print settings</h2>
+      <dl>
+        <dt>Material</dt><dd>PETG or PLA</dd>
+        <dt>Layer</dt><dd>0.2 mm</dd>
+        <dt>Walls / infill</dt><dd>3 walls, 20 %</dd>
+        <dt>Filament</dt><dd>≈ 190 g at 100 %, ≈ 90 g at 20 %</dd>
+      </dl>
+    </section>
+    <section>
+      <small>Every size is a parameter in <code>dock.scad</code>. If your puck or case differs, change the numbers at the top and export the STL again.</small>
+    </section>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="models.js"></script>
+<script>
+{
+const stage = document.getElementById('stage'), msg = document.getElementById('msg');
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(150, 250, 300); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-200, -50, 150); scene.add(fill);
+
+// model coordinates: X right, Y up the wall, Z out of the wall
+const root = new THREE.Group(); root.position.set(0, -92, 0); scene.add(root);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000),
+  new THREE.MeshStandardMaterial({color: 0xe9e4dc, roughness: 1}));
+wall.position.set(0, 92, -0.3); root.add(wall);
+
+const parts = [
+  {f: 'body', c: 0xf08a2c},
+  {f: 'faceplate_inplace', c: 0x3c3f46, ex: [0, 0, 30]},
+  {f: 'puck', c: 0xd9dbe0, ex: [0, 0, 20]},
+  {f: 'switch', c: 0xe6261f, ex: [0, -20, 0]},
+  {f: 'phone', c: 0x1c1f26, o: 0.45, ex: [0, 0, 60]},
+];
+const meshes = {};
+const loader = new THREE.STLLoader();
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+parts.forEach(p => {
+  const g = loader.parse(b64(window.MODELS[p.f]));
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: p.c, roughness: 0.55, metalness: 0.05,
+    transparent: !!p.o, opacity: p.o || 1, depthWrite: !p.o}));
+  m.userData = p; meshes[p.f] = m; root.add(m);
+});
+msg.remove();
+
+function view(pos) { cam.position.set(...pos); ctl.target.set(0, 0, 10); ctl.update(); }
+const iso = [230, 120, 330], front = [0, 0, 480];
+view(iso);
+
+function size() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(size); ro.observe(stage); size();
+
+let explode = 0, target = 0;
+function tick() {
+  explode += (target - explode) * 0.15;
+  for (const k in meshes) {
+    const e = meshes[k].userData.ex;
+    if (e) meshes[k].position.set(e[0] * explode, e[1] * explode, e[2] * explode);
+  }
+  ctl.update(); renderer.render(scene, cam); requestAnimationFrame(tick);
+}
+tick();
+
+function toggle(id, fn) {
+  const b = document.getElementById(id);
+  b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); fn(on); });
+}
+toggle('bPhone', on => { if (meshes.phone) meshes.phone.visible = on; });
+toggle('bFace', on => { if (meshes.faceplate_inplace) meshes.faceplate_inplace.visible = on; });
+toggle('bExplode', on => { target = on ? 1 : 0; });
+document.getElementById('bFront').addEventListener('click', () => view(front));
+document.getElementById('bIso').addEventListener('click', () => view(iso));
+}
+</script>
+</body>
+</html>
